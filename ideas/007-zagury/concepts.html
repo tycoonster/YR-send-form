@@ -8,6 +8,7 @@
 :root{
   color-scheme:dark;
   --black:#0a0a0b; --steel:#17181b; --steel-up:#24262b; --yellow:#fad405; --bone:#f1efe6; --mute:#a5a498; --line:rgba(241,239,230,.16); --red:#c2412d;
+  --white:#ffffff; --paper:#f5f5f7; --ink:#1d1d1f; --mut:#6e6e73; --ln:rgba(29,29,31,.14); --hot:#ff5a1f; --ok:#2aa84a;
   --display:"Bebas Neue","Noto Sans Hebrew","Arial Narrow",Impact,sans-serif;
   --body:"Noto Sans Hebrew","Heebo",Arial,sans-serif;
   --mono:"IBM Plex Mono","Noto Sans Hebrew",Consolas,monospace;
@@ -32,6 +33,7 @@ button{cursor:pointer}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding-block:10px}
 .bar b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--mute)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){.bar b{display:none}.tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.tab{flex:none}}
 .tab{background:transparent;border:1px solid var(--line);padding:8px 14px;min-height:40px;font-family:var(--display);font-stretch:62.5%;font-weight:800;font-size:19px;letter-spacing:.02em}
 .tab span{font-family:var(--mono);font-size:11px;color:var(--mute);margin-inline-end:8px}
 .tab[aria-selected=true]{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
@@ -137,6 +139,74 @@ button{cursor:pointer}
 @media(max-width:560px){.stops button{right:calc(50% + 16px);font-size:12px;padding-inline:4px}.stops .fu{display:none}.stops .sh{display:inline}}
 .t-hint{position:absolute;bottom:14px;right:max(var(--gut),env(safe-area-inset-right,0px));z-index:2;font-family:var(--mono);font-size:12px;background:var(--yellow);color:var(--black);padding:4px 9px;pointer-events:none;transition:opacity .3s}
 
+/* ---- light concepts 04-06: white, product-page calm, one hot accent for the arc ---- */
+.lt{background:var(--white);color:var(--ink);font-family:var(--body)}
+.lt .snav{border-bottom:1px solid var(--ln)}
+.lt .snav nav{color:var(--ink)}
+.lt .lang{border-color:var(--ln)}
+.wm{display:inline-flex;align-items:center;gap:10px;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;direction:ltr;color:var(--ink)}
+.wm i{display:grid;place-items:center;width:34px;height:34px;background:var(--ink);color:var(--yellow);font-style:normal;font-size:26px;border-radius:8px}
+.l-hero{display:grid;gap:clamp(14px,2vw,22px);justify-items:center;text-align:center;padding-block:clamp(36px,6vw,84px) clamp(20px,3vw,36px)}
+.l-eye{font-size:15px;font-weight:600;color:var(--hot)}
+.l-h1{font-weight:800;font-size:clamp(42px,7.4vw,104px);line-height:1.02;letter-spacing:-.02em}
+.l-h1 em{font-style:normal;color:var(--mut)}
+.l-sub{font-size:clamp(17px,1.7vw,23px);color:var(--mut);max-width:44ch;line-height:1.45}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;font-size:16px;border:0}
+.pill.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lt .cta{justify-content:center}
+.card{background:var(--paper);border-radius:clamp(18px,2.4vw,30px);padding:clamp(14px,2.4vw,30px);display:grid;gap:clamp(12px,1.6vw,20px);min-width:0}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.segs{display:inline-flex;background:var(--white);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.segs button{border:0;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:38px;font-family:var(--mono);font-size:13px;direction:ltr}
+.segs button.he{font-family:var(--body);font-size:14px;direction:rtl}
+.segs button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.stat{font-family:var(--mono);font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:7px}
+.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.lt canvas{display:block;width:100%;max-width:100%}
+#cnc{aspect-ratio:16/6.2;background:var(--white);border-radius:clamp(12px,1.6vw,20px)}
+@media(max-width:700px){#cnc{aspect-ratio:16/10}}
+.m-low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,2vw,28px);align-items:start}
+@media(max-width:760px){.m-low{grid-template-columns:minmax(0,1fr)}}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reads div{background:var(--white);border-radius:14px;padding:12px 14px;min-width:0}
+.reads small{display:block;font-size:12px;color:var(--mut)}
+.reads b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(15px,1.7vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+.reads b.he{font-family:var(--body);font-weight:700;direction:rtl}
+.prog{margin:0;padding:12px 14px;list-style:none;background:var(--ink);color:#c9c9cf;border-radius:14px;font-family:var(--mono);font-size:13px;line-height:1.75;direction:ltr;text-align:left;overflow-x:auto}
+.prog li{white-space:nowrap;padding-inline:6px;border-radius:5px}
+.prog li.on{background:var(--yellow);color:var(--ink)}
+.prog li.done{color:#6e6e73}
+.run{display:flex;align-items:center;gap:12px;margin-top:10px}
+.run input{flex:1;min-width:0;accent-color:var(--ink)}
+.run button{min-height:40px;padding:0 16px;font-size:14px}
+.stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-block:clamp(20px,3vw,40px) clamp(30px,5vw,64px)}
+.stations div{background:var(--paper);border-radius:20px;padding:18px 16px;min-width:0}
+.stations i{font-family:var(--mono);font-style:normal;font-size:12px;color:var(--hot)}
+.stations h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:4px}
+.stations p{font-size:14px;color:var(--mut);margin-top:4px}
+@media(max-width:900px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 05 spec */
+.spec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(12px,2vw,24px);padding-block:0 clamp(30px,5vw,64px);align-items:stretch}
+@media(max-width:860px){.spec{grid-template-columns:minmax(0,1fr)}}
+.fld{display:grid;gap:6px}
+.fld label{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.fld output{font-family:var(--mono);font-weight:500;direction:ltr}
+.fld input{width:100%;accent-color:var(--ink)}
+#specCv{aspect-ratio:4/3;background:var(--white);border-radius:clamp(12px,1.6vw,20px)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big div{background:var(--white);border-radius:14px;padding:14px 16px;min-width:0}
+.big small{font-size:13px;color:var(--mut);display:block}
+.big b{font-size:clamp(28px,3.6vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;display:block}
+.note{font-size:13px;color:var(--mut)}
+/* 06 section */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(30px,5vw,64px)}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}}
+.sec-copy{display:grid;gap:14px;min-width:0;justify-items:start}
+.sec-name{font-family:var(--mono);font-weight:500;font-size:clamp(54px,9vw,132px);line-height:.95;letter-spacing:-.04em;direction:ltr}
+.sec-kg{font-size:clamp(22px,2.6vw,36px);font-weight:800;letter-spacing:-.01em}
+.sec-kg span{color:var(--mut);font-weight:600}
+#secCv{aspect-ratio:1;background:var(--paper);border-radius:clamp(18px,2.4vw,30px)}
+
 /* footer */
 .foot{border-top:1px solid var(--line)}
 .foot .wrap{padding-block:26px 40px;display:grid;gap:10px}
@@ -145,11 +215,14 @@ button{cursor:pointer}
 </style>
 
 <div class="bar"><div class="wrap">
-  <b>זגורי מטאל · 3 כיוונים לדף הבית</b>
+  <b>זגורי מטאל · 6 כיוונים לדף הבית</b>
   <div class="tabs" role="tablist" aria-label="כיווני עיצוב">
     <button class="tab" role="tab" id="tab-assembly" aria-controls="p-assembly" aria-selected="true" data-v="assembly"><span>01</span>הרכבה</button>
     <button class="tab" role="tab" id="tab-xray" aria-controls="p-xray" aria-selected="false" data-v="xray"><span>02</span>רנטגן</button>
     <button class="tab" role="tab" id="tab-hoist" aria-controls="p-hoist" aria-selected="false" data-v="hoist"><span>03</span>מעלית</button>
+    <button class="tab" role="tab" id="tab-cnc" aria-controls="p-cnc" aria-selected="false" data-v="cnc"><span>04</span>קו CNC</button>
+    <button class="tab" role="tab" id="tab-spec" aria-controls="p-spec" aria-selected="false" data-v="spec"><span>05</span>מפרט</button>
+    <button class="tab" role="tab" id="tab-section" aria-controls="p-section" aria-selected="false" data-v="section"><span>06</span>חתך</button>
   </div>
 </div></div>
 
@@ -271,9 +344,109 @@ button{cursor:pointer}
   </div>
 </main>
 
+<!-- ================= 04 ================= -->
+<main id="p-cnc" role="tabpanel" aria-labelledby="tab-cnc" hidden>
+  <section class="brief"><div class="wrap">
+    <div><h2>04 · קו CNC</h2><p>האתר הוא מכונה. קורת פלדה נכנסת לקו הייצור, ומול הגולש היא נמדדת, נקדחת, נחתכת, מרותכת ומסומנת, שורה אחרי שורה בתוכנית העבודה. המסר: דיוק, ייצור, מפעל.</p></div>
+    <div><span class="label">למה זה חדש בתחום</span><ul><li>לבן ונקי כמו דף מוצר, בתחום שכולו שחור-צהוב ותמונות אתר בנייה.</li><li>הגולש מפעיל את המכונה: בוחר פרופיל, עוצר, גורר.</li><li>חמש התחנות של הקו הן גם התפריט של האתר.</li></ul></div>
+    <div><span class="label">מה זה דורש</span><ul><li>פיתוח: בינוני עד גבוה.</li><li>אישור של הלקוח לתהליך האמיתי במפעל, כדי שהתחנות יהיו נכונות.</li><li>צילומים נקיים מהמפעל ישדרגו את העמודים הפנימיים.</li></ul></div>
+  </div></section>
+  <div class="site lt">
+    <div class="snav"><div class="wrap"><b class="wm"><i>Z</i>ZAGURY METAL</b><nav><span>המפעל</span><span>שירותים</span><span>פרויקטים</span><span>צור קשר</span><span class="lang">HE · EN · RO</span></nav></div></div>
+    <div class="wrap l-hero">
+      <p class="l-eye">תכנון · ייצור · הרכבה</p>
+      <h1 class="l-h1">דיוק של מכונה.<br><em>בכל קורה.</em></h1>
+      <p class="l-sub">קונסטרוקציות פלדה שמיוצרות במפעל ומגיעות לאתר מוכנות להרכבה. מאז 2005.</p>
+      <div class="cta"><span class="pill">בקשה להצעת מחיר</span><span class="pill o">הפרויקטים</span></div>
+    </div>
+    <div class="wrap">
+      <div class="card">
+        <div class="card-top">
+          <div class="segs" id="cProf" role="group" aria-label="בחירת פרופיל"><button type="button" aria-pressed="true">IPE 400</button><button type="button" aria-pressed="false">HEA 300</button><button type="button" aria-pressed="false">HEB 300</button></div>
+          <span class="stat" id="cStat">הקו פועל</span>
+        </div>
+        <canvas id="cnc" role="img" aria-label="קורת פלדה על קו ייצור: ראש המכונה מודד, קודח, חותך, מרתך ומסמן אותה"></canvas>
+        <div class="m-low">
+          <div>
+            <div class="reads">
+              <div><small>מיקום הראש</small><b id="cX">X 0</b></div>
+              <div><small>תחנה</small><b class="he" id="cSt">טעינה</b></div>
+              <div><small>משקל הקורה</small><b id="cKg">0 kg</b></div>
+            </div>
+            <div class="run"><button type="button" class="pill" id="cPlay">עצירה</button><input id="cScrub" type="range" min="0" max="1000" value="0" dir="ltr" aria-label="מיקום בתוכנית"></div>
+          </div>
+          <ol class="prog" id="cProg" aria-label="תוכנית העבודה של המכונה"></ol>
+        </div>
+      </div>
+      <div class="stations">
+        <div><i>01</i><h3>תכנון</h3><p>מודל תלת-ממדי ושרטוטי ייצור לכל חלק.</p></div>
+        <div><i>02</i><h3>חיתוך וקידוח</h3><p>כל קורה נחתכת ונקדחת לפי התוכנית.</p></div>
+        <div><i>03</i><h3>ריתוך</h3><p>חיבורים, קשיחים ופלטות קצה.</p></div>
+        <div><i>04</i><h3>משלוח</h3><p>כל חלק מסומן ומגיע בסדר ההרכבה.</p></div>
+        <div><i>05</i><h3>הרכבה</h3><p>הצוות שלנו מרכיב את השלד באתר.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 05 ================= -->
+<main id="p-spec" role="tabpanel" aria-labelledby="tab-spec" hidden>
+  <section class="brief"><div class="wrap">
+    <div><h2>05 · מפרט</h2><p>האתר הוא כלי עבודה. במקום לקרוא על החברה, הגולש מגדיר את המבנה שלו: סוג, אורך, רוחב וקומות. השלד משתנה מולו, מתקבלת הערכת פלדה ראשונית, והמפרט נשלח כבקשה להצעת מחיר.</p></div>
+    <div><span class="label">למה זה חדש בתחום</span><ul><li>אתר של חברת פלדה שמתנהג כמו קונפיגורטור של מוצר.</li><li>הפנייה שמגיעה לחברה כבר כוללת מידות, ולא רק שם וטלפון.</li></ul></div>
+    <div><span class="label">מה זה דורש</span><ul><li>פיתוח: בינוני.</li><li>מקדמי ההערכה צריכים להגיע ממהנדס של החברה. המספרים כאן להמחשה בלבד.</li><li>ניסוח זהיר: זו הערכה, לא הצעת מחיר.</li></ul></div>
+  </div></section>
+  <div class="site lt">
+    <div class="snav"><div class="wrap"><b class="wm"><i>Z</i>ZAGURY METAL</b><nav><span>המפעל</span><span>שירותים</span><span>פרויקטים</span><span>צור קשר</span><span class="lang">HE · EN · RO</span></nav></div></div>
+    <div class="wrap l-hero">
+      <p class="l-eye">מתחילים מהמידות</p>
+      <h1 class="l-h1">מה בונים?<br><em>תגדירו. נחשב.</em></h1>
+      <p class="l-sub">הזיזו את המחוונים וראו את השלד שלכם. את המפרט שולחים אלינו בלחיצה.</p>
+    </div>
+    <div class="wrap spec">
+      <div class="card">
+        <div class="segs" id="sType" role="group" aria-label="סוג מבנה"><button type="button" class="he" aria-pressed="true" data-t="hall">אולם פלדה</button><button type="button" class="he" aria-pressed="false" data-t="multi">מבנה רב-קומתי</button></div>
+        <div class="fld"><label for="sL">אורך <output id="sLo">60 m</output></label><input id="sL" type="range" min="20" max="120" step="5" value="60" dir="ltr"></div>
+        <div class="fld"><label for="sW">רוחב <output id="sWo">30 m</output></label><input id="sW" type="range" min="10" max="60" step="5" value="30" dir="ltr"></div>
+        <div class="fld"><label for="sF">קומות <output id="sFo">1</output></label><input id="sF" type="range" min="1" max="12" step="1" value="1" dir="ltr"></div>
+        <div class="big">
+          <div><small>שטח רצפות</small><b id="sArea">0</b><small>מ״ר</small></div>
+          <div><small>הערכת פלדה</small><b id="sTon">0</b><small>טון</small></div>
+        </div>
+        <p class="note">הערכה גסה להמחשה בלבד, לפי מקדם קבוע למ״ר שעוד לא אושר מול מהנדס. זו לא הצעת מחיר.</p>
+        <span class="pill" style="justify-self:start">שליחת המפרט להצעת מחיר</span>
+      </div>
+      <div class="card"><canvas id="specCv" role="img" aria-label="שלד המבנה לפי המידות שנבחרו"></canvas><p class="note mono" id="sGrid" style="direction:ltr;text-align:right"></p></div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 06 ================= -->
+<main id="p-section" role="tabpanel" aria-labelledby="tab-section" hidden>
+  <section class="brief"><div class="wrap">
+    <div><h2>06 · חתך</h2><p>דף מוצר לקורה. הגיבור של האתר הוא החתך של פרופיל פלדה, משורטט עם קווי מידה כמו בשרטוט ייצור. בוחרים פרופיל והחתך משתנה. כל שאר האתר כתוב באותה שפה: מעט מילים, מספר גדול, מידה מדויקת.</p></div>
+    <div><span class="label">למה זה חדש בתחום</span><ul><li>הכי שקט והכי נקי מכל הכיוונים. הפלדה מוצגת כמו מוצר פרימיום.</li><li>שפת השרטוט (קווי מידה, יחידות) הופכת לשפה הגרפית של המותג.</li></ul></div>
+    <div><span class="label">מה זה דורש</span><ul><li>פיתוח: נמוך.</li><li>כתיבה קצרה ומדויקת, ונתונים אמיתיים לכל פרויקט.</li><li>פחות "וואו" במבט ראשון מ-01 ומ-04, יותר יוקרה.</li></ul></div>
+  </div></section>
+  <div class="site lt">
+    <div class="snav"><div class="wrap"><b class="wm"><i>Z</i>ZAGURY METAL</b><nav><span>המפעל</span><span>שירותים</span><span>פרויקטים</span><span>צור קשר</span><span class="lang">HE · EN · RO</span></nav></div></div>
+    <div class="wrap sec">
+      <div class="sec-copy">
+        <p class="l-eye">הכל מתחיל בחתך הנכון</p>
+        <p class="sec-name" id="rName">HEB 300</p>
+        <p class="sec-kg"><b id="rKg">117</b> ק״ג למטר. <span>ואנחנו יודעים מה לעשות עם כל אחד מהם.</span></p>
+        <div class="segs" id="rPick" role="group" aria-label="בחירת פרופיל"></div>
+        <p class="l-sub" style="text-align:start">תכנון, ייצור והרכבה של קונסטרוקציות פלדה. 50,000 טון מאז 2005, לפי נתוני האתר הקיים.</p>
+        <div class="cta"><span class="pill">בקשה להצעת מחיר</span><span class="pill o">הפרויקטים</span></div>
+      </div>
+      <canvas id="secCv" role="img" aria-label="חתך של פרופיל הפלדה שנבחר, עם קווי מידה לגובה, לרוחב ולעוביים"></canvas>
+    </div>
+  </div>
+</main>
+
 <footer class="foot"><div class="wrap">
-  <p>סקיצות להמחשה ולא עיצוב סופי. הצבעים, הלוגו, הצילומים, שמות הפרויקטים והמספרים מהאתר הקיים zagurymetal.ro. הטקסטים בעברית הם טיוטה. השלד בכיוון 01 הוא שלד כללי ולא של פרויקט מסוים, והשרטוט בכיוון 02 מופק אוטומטית מהצילום ואינו שרטוט הנדסי.</p>
-  <p>אפשר גם לשלב: למשל העדשה של 02 בעמודי הפרויקטים, וההרכבה של 01 בדף הבית.</p>
+  <p>סקיצות להמחשה ולא עיצוב סופי. הצבעים, הלוגו, הצילומים, שמות הפרויקטים והמספרים מהאתר הקיים zagurymetal.ro. הטקסטים בעברית הם טיוטה. כיוונים 01 עד 03 בצבעי הלוגו, וכיוונים 04 עד 06 בלבן נקי. מידות הפרופילים (IPE, HEA, HEB) הן המידות התקניות. תוכנית המכונה, מספר החלק ומקדמי ההערכה בכיוונים 04 ו-05 מומצאים להמחשה. השלד בכיוון 01 הוא שלד כללי ולא של פרויקט מסוים, והשרטוט בכיוון 02 מופק אוטומטית מהצילום ואינו שרטוט הנדסי.</p>
+  <p>אפשר גם לשלב: למשל קו ה-CNC של 04 בדף הבית, העדשה של 02 בעמודי הפרויקטים, והמפרט של 05 כטופס הצעת המחיר.</p>
 </div></footer>
 
 <script>
@@ -283,7 +456,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- tabs ---------- */
-const views = ['assembly','xray','hoist'];
+const views = ['assembly','xray','hoist','cnc','spec','section'];
 function show(v, push){
   if (!views.includes(v)) v = 'assembly';
   views.forEach(k => { $('#p-'+k).hidden = k !== v; $('#tab-'+k).setAttribute('aria-selected', k === v); });
@@ -291,6 +464,10 @@ function show(v, push){
   if (v === 'assembly') A.resize();
   if (v === 'hoist') T.init();
   if (v === 'xray') X.start();
+  if (v === 'cnc') C.draw();
+  if (v === 'spec') S.draw();
+  if (v === 'section') R.draw();
+  const tb = $('#tab-'+v); tb.scrollIntoView && tb.scrollIntoView({block:'nearest',inline:'center'});
 }
 $$('.tab').forEach(b => b.addEventListener('click', () => { show(b.dataset.v, true); scrollTo(0,0); }));
 addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -407,6 +584,189 @@ const T = (() => {
     update();
   }
   return { init };
+})();
+
+/* ---------- shared canvas helper ---------- */
+function fitCanvas(cv){
+  const r = cv.getBoundingClientRect(); if (!r.width) return null;
+  const d = Math.min(devicePixelRatio || 1, 2), x = cv.getContext('2d');
+  if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)){ cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+  x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,r.width,r.height);
+  return { x, W: r.width, H: r.height };
+}
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- 04 CNC beam line ---------- */
+const C = (() => {
+  const PROF = { 'IPE 400':{h:400,tf:13.5,kg:66.3}, 'HEA 300':{h:290,tf:14,kg:88.3}, 'HEB 300':{h:300,tf:19,kg:117} };
+  const LINES = ['N010 LOAD {P} L=12000','N020 SCAN LENGTH','N030 DRILL D22 x8','N040 CUT X=10800','N050 FIT STIFFENER x2','N060 WELD FILLET a=6','N070 MARK ZM-B-1047','N080 UNLOAD'];
+  const ST = ['טעינה','מדידה','קידוח','חיתוך','הצבה','ריתוך','סימון','פריקה'];
+  const T = [0,.04,.16,.44,.58,.64,.88,.97,1.001];
+  const HOLES = [150,300,10500,10650].flatMap(mm => [-1,1].map(s => [mm,s]));
+  let prof = 'IPE 400', t = 0, playing = !RM, last = 0, sparks = [];
+  const cv = $('#cnc'), prog = $('#cProg');
+  LINES.forEach(() => prog.appendChild(document.createElement('li')));
+  const seg = (a,b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  function draw(){
+    const c = fitCanvas(cv); if (!c) return;
+    const { x, W, H } = c, P = PROF[prof], ink = css('--ink'), hot = css('--hot');
+    const x0 = W * .05, x1 = W * .95, mm = v => x0 + (x1 - x0) * v / 12000;
+    const d = H * .3 * P.h / 400, cy = H * .6, top = cy - d / 2, bot = cy + d / 2, tf = Math.max(3, d * P.tf / P.h * 1.5);
+    const step = T.findIndex((v,i) => t >= v && t < T[i+1]), cutDone = t >= T[4];
+    const cutX = mm(10800), endX = cutDone ? cutX : x1;
+    /* rollers and bed */
+    x.strokeStyle = 'rgba(29,29,31,.18)'; x.lineWidth = 1; x.fillStyle = '#e8e8ed';
+    const rr = Math.max(5, H * .034);
+    for (let rx = x0 + rr; rx < x1; rx += rr * 3.4){ x.beginPath(); x.arc(rx, bot + rr + 1, rr, 0, 7); x.fill(); x.stroke(); }
+    x.beginPath(); x.moveTo(x0 - 6, bot + rr * 2 + 3); x.lineTo(x1 + 6, bot + rr * 2 + 3); x.stroke();
+    /* beam, side elevation: web between two flanges */
+    const beam = (a, b, al, dy) => {
+      x.globalAlpha = al; x.fillStyle = '#d6d8dd'; x.fillRect(a, top + dy, b - a, d);
+      x.fillStyle = '#aeb2b9'; x.fillRect(a, top + dy, b - a, tf); x.fillRect(a, bot - tf + dy, b - a, tf);
+      x.strokeStyle = ink; x.lineWidth = 1.2; x.strokeRect(a, top + dy, b - a, d); x.globalAlpha = 1;
+    };
+    beam(x0, endX, 1, 0);
+    if (!cutDone && t < T[3]) {} else if (cutDone){ const k = seg(T[4], T[4] + .12); if (k < 1) beam(cutX + 4 + k * 14, x1 + k * 14, 1 - k, k * rr * 1.5); }
+    /* holes */
+    const nH = Math.floor(seg(T[2], T[3]) * HOLES.length + .0001);
+    HOLES.forEach(([v,s], i) => { if (i >= nH || (cutDone && v > 10800)) return; x.fillStyle = css('--white'); x.strokeStyle = ink; x.lineWidth = 1; x.beginPath(); x.arc(mm(v), cy + s * (d / 2 - tf) * .45, Math.max(2, d * .045), 0, 7); x.fill(); x.stroke(); });
+    /* stiffeners and weld seams */
+    const fitK = seg(T[4], T[5]), wK = seg(T[5], T[6]) * 2;
+    [3600, 7200].forEach((v, i) => {
+      if (fitK <= i * .5) return;
+      const sx = mm(v); x.fillStyle = '#c3c6cc'; x.strokeStyle = ink; x.lineWidth = 1; x.fillRect(sx - 2.5, top + tf, 5, d - tf * 2); x.strokeRect(sx - 2.5, top + tf, 5, d - tf * 2);
+      const k = Math.max(0, Math.min(1, wK - i)); if (!k) return;
+      const y0 = top + tf, len = (d - tf * 2) * k, n = Math.max(2, Math.round(len / 3));
+      for (let j = 0; j < n; j++){
+        const age = (k - j / n * k) * 6 + (wK - i - k) * 6, yy = y0 + len * j / n;
+        x.strokeStyle = age < .25 ? '#fff3c4' : age < .9 ? hot : age < 1.8 ? '#c8643a' : '#6b7684';
+        x.lineWidth = 2.2; x.beginPath(); x.arc(sx + 4.5, yy, 2.4, -1.2, 1.2); x.stroke();
+      }
+    });
+    /* part mark */
+    const mk = seg(T[6], T[7]); if (mk > 0){ x.fillStyle = ink; x.font = `500 ${Math.max(10, d * .2)}px "IBM Plex Mono",monospace`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText('ZM-B-1047'.slice(0, Math.ceil(mk * 9)), mm(4700), cy); }
+    /* tool position */
+    let tx = x0, ty = top - 10, glow = null;
+    if (step === 1) { tx = mm(12000 * seg(T[1], T[2])); x.strokeStyle = '#e0342b'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(tx, top - 6); x.lineTo(tx, bot + 6); x.stroke(); }
+    else if (step === 2) { const f = seg(T[2], T[3]) * HOLES.length, i = Math.min(HOLES.length - 1, Math.floor(f)), h = HOLES[i]; tx = mm(h[0]); ty = cy + h[1] * (d / 2 - tf) * .45; }
+    else if (step === 3) { tx = cutX; ty = top + d * seg(T[3], T[4]); x.strokeStyle = css('--white'); x.lineWidth = 3; x.beginPath(); x.moveTo(cutX, top - 1); x.lineTo(cutX, ty); x.stroke(); glow = hot; }
+    else if (step === 4) { tx = mm(fitK < .5 ? 3600 : 7200); ty = top + tf; }
+    else if (step === 5) { const i = wK < 1 ? 0 : 1, k = Math.min(1, wK - i); tx = mm(i ? 7200 : 3600) + 4.5; ty = top + tf + (d - tf * 2) * k; glow = '#fff3c4'; }
+    else if (step === 6) { tx = mm(4700) + mk * d * 1.1; ty = cy; }
+    else if (step === 7) { tx = mm(11400); }
+    /* sparks */
+    if (glow && playing && !RM) for (let i = 0; i < 3; i++) sparks.push({ x: tx, y: ty, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, l: 1 });
+    sparks = sparks.filter(s => (s.l -= .06) > 0);
+    sparks.forEach(s => { s.x += s.vx; s.y += s.vy; s.vy += .35; x.strokeStyle = hot; x.globalAlpha = s.l; x.lineWidth = 1.4; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(s.x - s.vx * 1.6, s.y - s.vy * 1.6); x.stroke(); });
+    x.globalAlpha = 1;
+    if (glow){ const g = x.createRadialGradient(tx, ty, 0, tx, ty, d * .5); g.addColorStop(0, 'rgba(255,170,60,.75)'); g.addColorStop(1, 'rgba(255,170,60,0)'); x.fillStyle = g; x.beginPath(); x.arc(tx, ty, d * .5, 0, 7); x.fill(); }
+    /* gantry */
+    const gy = H * .1;
+    x.strokeStyle = ink; x.lineWidth = 2; x.beginPath(); x.moveTo(x0 - 6, gy); x.lineTo(x1 + 6, gy); x.stroke();
+    x.fillStyle = ink; x.fillRect(tx - 16, gy - 9, 32, 18); x.fillStyle = css('--yellow'); x.fillRect(tx - 16, gy + 5, 32, 4);
+    x.strokeStyle = ink; x.lineWidth = 3; x.beginPath(); x.moveTo(tx, gy + 9); x.lineTo(tx, ty - 7); x.stroke();
+    x.beginPath(); x.moveTo(tx - 5, ty - 7); x.lineTo(tx + 5, ty - 7); x.lineTo(tx, ty); x.closePath(); x.fill();
+    /* scale under the bed */
+    x.fillStyle = css('--mut'); x.font = '11px "IBM Plex Mono",monospace'; x.textAlign = 'center'; x.textBaseline = 'top';
+    for (let v = 0; v <= 12000; v += (W < 520 ? 4000 : 2000)){ x.fillText(v, mm(v), bot + rr * 2 + 8); x.fillRect(mm(v), bot + rr * 2 + 3, 1, 4); }
+    /* readouts */
+    $('#cX').textContent = 'X ' + Math.round((tx - x0) / (x1 - x0) * 12000).toLocaleString('en-US');
+    $('#cSt').textContent = ST[Math.max(0, step)];
+    $('#cKg').textContent = Math.round(P.kg * (cutDone ? 10.8 : 12)).toLocaleString('en-US') + ' kg';
+    [...prog.children].forEach((li, i) => { li.textContent = LINES[i].replace('{P}', prof.replace(' ', '')); li.className = i === step ? 'on' : i < step ? 'done' : ''; });
+    $('#cScrub').value = Math.round(Math.min(1, t) * 1000);
+  }
+  function tick(now){
+    if (playing && !$('#p-cnc').hidden){ const dt = Math.min(60, now - last || 16); t += dt / 15000; if (t > 1.08) t = 0; draw(); }
+    else if (sparks.length) draw();
+    last = now; requestAnimationFrame(tick);
+  }
+  function setPlay(v){ playing = v; $('#cPlay').textContent = v ? 'עצירה' : 'הפעלה'; $('#cStat').textContent = v ? 'הקו פועל' : 'הקו בהמתנה'; }
+  $('#cPlay').addEventListener('click', () => setPlay(!playing));
+  $('#cScrub').addEventListener('input', e => { setPlay(false); t = e.target.value / 1000 * .999; draw(); });
+  $$('#cProf button').forEach(b => b.addEventListener('click', () => { prof = b.textContent; $$('#cProf button').forEach(o => o.setAttribute('aria-pressed', o === b)); draw(); }));
+  addEventListener('resize', draw);
+  if (RM){ t = .93; setPlay(false); }
+  requestAnimationFrame(tick);
+  return { draw };
+})();
+
+/* ---------- 05 spec: frame from the visitor's own dimensions ---------- */
+const S = (() => {
+  let type = 'hall';
+  const cv = $('#specCv'), L = $('#sL'), Wd = $('#sW'), F = $('#sF');
+  function draw(){
+    const fl = type === 'hall' ? 1 : +F.value, l = +L.value, w = +Wd.value;
+    F.disabled = type === 'hall'; $('#sFo').textContent = fl; $('#sLo').textContent = l + ' m'; $('#sWo').textContent = w + ' m';
+    const area = l * w * fl, kg = type === 'hall' ? 35 : 55;
+    $('#sArea').textContent = area.toLocaleString('en-US'); $('#sTon').textContent = Math.round(area * kg / 1000).toLocaleString('en-US');
+    const bay = type === 'hall' ? 6 : 7.5, nx = Math.max(2, Math.round(l / bay)), ny = Math.max(1, Math.round(w / (type === 'hall' ? w : 7.5)));
+    $('#sGrid').textContent = `${nx} x ${ny} bays · ${(l / nx).toFixed(1)} x ${(w / ny).toFixed(1)} m · ${kg} kg/m2`;
+    const c = fitCanvas(cv); if (!c) return;
+    const { x, W, H } = c, hz = type === 'hall' ? 8 : 3.6, ridge = type === 'hall' ? w * .08 : 0;
+    const ex = (l + w) * .866, ey = (l + w) * .5 + fl * hz + ridge, u = Math.min((W - 40) / ex, (H - 40) / ey);
+    const ox = W / 2 - (l - w) * u * .433, oy = H - 20 - (l + w) * u * .5;
+    const P = (a, b, z) => [ox + (a - b) * u * .866, oy + (a + b) * u * .5 - z * u];
+    const ln = (p, q, col, wd) => { x.strokeStyle = col; x.lineWidth = wd; x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); x.stroke(); };
+    const ink = css('--ink'), lite = 'rgba(29,29,31,.22)'; x.lineCap = 'round';
+    for (let i = 0; i <= nx; i++) ln(P(i * l / nx, 0, 0), P(i * l / nx, w, 0), lite, 1);
+    for (let j = 0; j <= ny; j++) ln(P(0, j * w / ny, 0), P(l, j * w / ny, 0), lite, 1);
+    for (let f = 0; f < fl; f++) for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++){
+      const a = i * l / nx, b = j * w / ny, z0 = f * hz, z1 = (f + 1) * hz;
+      ln(P(a, b, z0), P(a, b, z1), ink, 1.8);
+      if (type === 'multi' || f < fl){
+        if (i < nx) ln(P(a, b, z1), P(a + l / nx, b, z1), ink, 1.1);
+        if (j < ny && !ridge) ln(P(a, b, z1), P(a, b + w / ny, z1), ink, 1.1);
+      }
+    }
+    if (ridge) for (let i = 0; i <= nx; i++){ const a = i * l / nx, r = P(a, w / 2, hz + ridge); ln(P(a, 0, hz), r, ink, 1.4); ln(r, P(a, w, hz), ink, 1.4); if (i < nx) ln(r, P(a + l / nx, w / 2, hz + ridge), ink, 1.1); }
+    x.fillStyle = css('--hot'); x.font = '12px "IBM Plex Mono",monospace'; x.textAlign = 'center';
+    const m1 = P(l / 2, w, 0), m2 = P(l, w / 2, 0); x.fillText(l + ' m', m1[0] - 14, m1[1] + 16); x.fillText(w + ' m', m2[0] + 18, m2[1] + 14);
+  }
+  [L, Wd, F].forEach(i => i.addEventListener('input', draw));
+  $$('#sType button').forEach(b => b.addEventListener('click', () => { type = b.dataset.t; if (type === 'multi' && +F.value < 2) F.value = 6; $$('#sType button').forEach(o => o.setAttribute('aria-pressed', o === b)); draw(); }));
+  addEventListener('resize', draw);
+  return { draw };
+})();
+
+/* ---------- 06 section: a dimensioned profile ---------- */
+const R = (() => {
+  const P = { 'IPE 200':[200,100,5.6,8.5,22.4], 'IPE 400':[400,180,8.6,13.5,66.3], 'HEA 200':[190,200,6.5,10,42.3], 'HEA 300':[290,300,8.5,14,88.3], 'HEB 300':[300,300,11,19,117], 'HEB 600':[600,300,15.5,30,212] };
+  const cv = $('#secCv'), pick = $('#rPick'); let cur = P['HEB 300'].slice(), from = cur, to = cur, t0 = 0, raf = 0;
+  Object.keys(P).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', k === 'HEB 300'); b.addEventListener('click', () => go(k, b)); pick.appendChild(b); });
+  function go(k, b){
+    [...pick.children].forEach(o => o.setAttribute('aria-pressed', o === b)); $('#rName').textContent = k;
+    from = cur.slice(); to = P[k]; cancelAnimationFrame(raf);
+    if (RM){ cur = to.slice(); draw(); return; }
+    t0 = performance.now();
+    const f = now => { const p = Math.max(0, Math.min(1, (now - t0) / 450)), e = 1 - Math.pow(1 - p, 3); cur = from.map((v, i) => v + (to[i] - v) * e); draw(); if (p < 1) raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f);
+  }
+  function draw(){
+    const [h, b, tw, tf, kg] = cur; $('#rKg').textContent = kg >= 100 ? Math.round(kg) : kg.toFixed(1);
+    const c = fitCanvas(cv); if (!c) return;
+    const { x, W, H } = c, s = Math.min(W, H) * .62 / 600, cx = W / 2 - W * .03, cy = H / 2, ink = css('--ink'), hot = css('--hot');
+    const hw = b * s / 2, hh = h * s / 2, w2 = tw * s / 2, f = tf * s, r = Math.min(f, 12 * s + 3);
+    x.beginPath(); x.moveTo(cx - hw, cy - hh); x.lineTo(cx + hw, cy - hh); x.lineTo(cx + hw, cy - hh + f); x.lineTo(cx + w2 + r, cy - hh + f); x.quadraticCurveTo(cx + w2, cy - hh + f, cx + w2, cy - hh + f + r);
+    x.lineTo(cx + w2, cy + hh - f - r); x.quadraticCurveTo(cx + w2, cy + hh - f, cx + w2 + r, cy + hh - f); x.lineTo(cx + hw, cy + hh - f); x.lineTo(cx + hw, cy + hh); x.lineTo(cx - hw, cy + hh); x.lineTo(cx - hw, cy + hh - f); x.lineTo(cx - w2 - r, cy + hh - f);
+    x.quadraticCurveTo(cx - w2, cy + hh - f, cx - w2, cy + hh - f - r); x.lineTo(cx - w2, cy - hh + f + r); x.quadraticCurveTo(cx - w2, cy - hh + f, cx - w2 - r, cy - hh + f); x.lineTo(cx - hw, cy - hh + f); x.closePath();
+    x.fillStyle = '#c9ccd2'; x.fill(); x.strokeStyle = ink; x.lineWidth = 1.6; x.stroke();
+    x.save(); x.clip(); x.strokeStyle = 'rgba(29,29,31,.2)'; x.lineWidth = 1; for (let i = -H; i < W + H; i += 9){ x.beginPath(); x.moveTo(i, 0); x.lineTo(i + H, H); x.stroke(); } x.restore();
+    x.strokeStyle = hot; x.fillStyle = hot; x.lineWidth = 1; x.font = `500 ${Math.max(11, W * .03)}px "IBM Plex Mono",monospace`;
+    const dim = (ax, ay, bx, by, txt, ox, oy, al) => {
+      x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke();
+      const a = Math.atan2(by - ay, bx - ax); [[ax, ay, a], [bx, by, a + Math.PI]].forEach(([px, py, an]) => { x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(an + .35) * 8, py + Math.sin(an + .35) * 8); x.lineTo(px + Math.cos(an - .35) * 8, py + Math.sin(an - .35) * 8); x.closePath(); x.fill(); });
+      x.textAlign = al; x.textBaseline = 'middle'; x.fillText(txt, (ax + bx) / 2 + ox, (ay + by) / 2 + oy);
+    };
+    const g = Math.max(18, W * .05);
+    dim(cx + hw + g, cy - hh, cx + hw + g, cy + hh, 'h ' + Math.round(h), 8, 0, 'left');
+    dim(cx - hw, cy + hh + g, cx + hw, cy + hh + g, 'b ' + Math.round(b), 0, 14, 'center');
+    x.textAlign = 'right'; x.fillText('tw ' + (+tw.toFixed(1)), cx - hw - 8 < 60 ? cx - w2 - 8 : cx - w2 - 8, cy);
+    x.textAlign = 'center'; x.fillText('tf ' + (+tf.toFixed(1)), cx, cy - hh - 12);
+    x.strokeStyle = 'rgba(255,90,31,.4)'; [[cx + hw, cy - hh, cx + hw + g + 6, cy - hh], [cx + hw, cy + hh, cx + hw + g + 6, cy + hh], [cx - hw, cy + hh, cx - hw, cy + hh + g + 6], [cx + hw, cy + hh, cx + hw, cy + hh + g + 6]].forEach(q => { x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(q[2], q[3]); x.stroke(); });
+  }
+  addEventListener('resize', draw);
+  return { draw };
 })();
 
 show(location.hash.slice(1));

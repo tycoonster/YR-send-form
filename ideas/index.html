@@ -1199,17 +1199,17 @@ const IDEAS = [
     status: 'feedback',
     created: '2026-11-28',
     updated: '2026-11-28',
-    summary: 'מערכת לניהול מחלקת ההשכרות של המחסן למקצוען באילת, לכל סוגי הכלים: מבמת הרמה ושופל, דרך מהדק אדמה, ועד פטישון ומברגה. לכל כלי יש כרטיס ומדבקת QR. המערכת מנהלת זמינות, מחירון לפי שעה, יום, שבוע, חודש ושנה, חוזה עם חתימה על המסך, צ׳קליסט ותמונות ביציאה ובחזרה, חיוב דרך פריוריטי, מיקום ושעות מנוע מאיתוראן, ותוכנית תחזוקה עם תיעוד מלא. עובדת מהמחשב בדלפק ומהטלפון בחצר.',
+    summary: 'מערכת לניהול מחלקת ההשכרות של קבוצת המחסן למקצוען באילת, שמשכירה באילת, בערבה, בים המלח ובמצפה רמון. לכל סוגי הכלים: מבמת הרמה, שופל ומלגזה, דרך מהדק אדמה וגנרטור, ועד פטישון ומברגה. לכל כלי יש כרטיס ומדבקת QR. המערכת מנהלת זמינות, מחירון לפי שעה, יום, שבוע, חודש, שנה וליסינג, חוזה עם חתימה על המסך, צ׳קליסט ותמונות ביציאה ובחזרה, חיוב דרך פריוריטי, מיקום ושעות מנוע מאיתוראן, ותוכנית תחזוקה עם תיעוד מלא. עובדת מהמחשב בדלפק ומהטלפון בחצר.',
     goal: 'שבכל רגע ידעו איפה כל כלי, אצל מי, באיזה מצב ומתי הוא חוזר. שכל יום השכרה, איחור, נזק ואביזר חסר יחויבו. שבכל ויכוח על נזק יהיו תמונות וחתימה. ושכלי לא ייצא ללקוח בלי טיפול ובדיקת בטיחות בתוקף.',
     steps: [
-      {t:'שלב 0: אפיון מול הלקוח', d:'2-3 פגישות עם ההנהלה, מנהל מחלקת ההשכרות והנהלת החשבונות, ועוד חצי יום תצפית בדלפק ובחצר. אוספים: רשימת הצי, המחירון, הטפסים והחוזה שבשימוש היום, איך מחייבים היום בפריוריטי, ועל אילו כלים כבר מותקן איתוראן. התוצר: מסמך אפיון שהלקוח מאשר בחתימה, והחלטה מה נכנס לפיילוט.', who:'שנינו והלקוח'},
-      {t:'שלב 1: קטלוג וצי', d:'קטגוריות, דגמים ויחידות. לכל יחידה מספר סידורי, מדבקת QR, סטטוס ומונה שעות. אביזרים וערכות מקושרים לכלי (פטישון יוצא עם מזוודה, ידית ומקדחים). פריטים בלי מספר סידורי, כמו פיגומים וגדרות, נספרים בכמות. ייבוא ראשוני מאקסל או מפריוריטי.', who:'Claude'},
-      {t:'שלב 2: מחירון וסוגי השכרה', d:'תעריף שעתי, חצי יום, יומי, סוף שבוע, שבועי, חודשי ושנתי לכל דגם. כללי חישוב שנקבעים עם הלקוח: מה נחשב יום, שעת חסד, איחור, הארכה והחזרה מוקדמת. תוספות: הובלה, מפעיל, דלק, ניקוי, מתכלים, כיסוי נזקים ופיקדון. מחירון נפרד לפי סוג לקוח.', who:'Claude'},
+      {t:'שלב 0: אפיון מול הלקוח', d:'2-3 פגישות עם ההנהלה, מנהל מחלקת ההשכרות, אמבול שירותים (כלי הצמ"ה) והנהלת החשבונות, ועוד חצי יום תצפית בדלפק ובחצר. אוספים: רשימת הצי, המחירון, הטפסים והחוזה שבשימוש היום, איך מחייבים היום בפריוריטי, ועל אילו כלים כבר מותקן איתוראן. התוצר: מסמך אפיון שהלקוח מאשר בחתימה, והחלטה מה נכנס לפיילוט.', who:'שנינו והלקוח'},
+      {t:'שלב 1: קטלוג וצי', d:'קטגוריות, דגמים ויחידות. לכל יחידה מספר סידורי, מדבקת QR, סטטוס ומונה שעות. אביזרים וערכות מקושרים לכלי (פטישון יוצא עם מזוודה, ידית ומקדחים). פריטים בלי מספר סידורי, כמו פיגומים וגדרות, נספרים בכמות. ייבוא ראשוני מקטלוג ההשכרה שכבר קיים באתר החברה (18 קטגוריות), ומאקסל או מפריוריטי.', who:'Claude'},
+      {t:'שלב 2: מחירון וסוגי השכרה', d:'תעריף שעתי, חצי יום, יומי, סוף שבוע, שבועי, חודשי ושנתי לכל דגם, וליסינג תפעולי או מימוני לטווח ארוך. כללי חישוב שנקבעים עם הלקוח: מה נחשב יום, שעת חסד, איחור, הארכה והחזרה מוקדמת. תוספות: הובלה לפי אזור, מפעיל מוסמך, דלק, ניקוי, מתכלים, כיסוי נזקים ופיקדון. מחירון נפרד לפי סוג לקוח.', who:'Claude'},
       {t:'שלב 3: הצעה, שריון וחוזה', d:'לוח זמינות לפי כלי ותאריך. הצעת מחיר הופכת לשריון, ושריון לחוזה. הלקוח נמשך מפריוריטי, או נפתח כלקוח מזדמן עם תעודה מזהה. החוזה נחתם על המסך ונשלח ללקוח כ-PDF.', who:'Claude'},
       {t:'שלב 4: יציאה וחזרה', d:'סריקת ה-QR פותחת את הצ׳קליסט של סוג הכלי: תמונות חובה, פריטי בדיקה, אביזרים, שעות מנוע ודלק, וחתימת הלקוח. בחזרה: אותן תמונות מול תמונות היציאה, נזקים חדשים, חוסרים וניקיון. המערכת מחשבת את החיוב הסופי וקובעת לאן הכלי הולך: למדף, לניקוי או לטיפול.', who:'Claude'},
       {t:'שלב 5: חיוב דרך פריוריטי', d:'לקוחות, תנאי תשלום ויתרות נקראים מפריוריטי. בסגירת השכרה נפתח בפריוריטי מסמך חיוב עם שורות ההשכרה והתוספות. החשבונית עצמה מופקת בפריוריטי. בהשכרה ארוכה: חיוב ביניים כל חודש. כל שליחה נרשמת עם מספר המסמך שחזר.', who:'Claude ומיישם הפריוריטי של הלקוח'},
       {t:'שלב 6: איתוראן וטלמטיקה', d:'לכלים הכבדים: מיקום, שעות מנוע והתראות (יציאה מהאזור שסוכם, עבודה מחוץ לשעות, ניתוק יחידה). הנתונים מזינים את החיוב לפי שעות ואת מועדי הטיפולים. לכלים בלי יחידה: צילום מונה השעות ביציאה ובחזרה.', who:'Claude ואיתוראן'},
-      {t:'שלב 7: תחזוקה', d:'תוכנית טיפולים לכל דגם: לפי שעות מנוע, לפי זמן ולפי מספר השכרות. מעקב תוקף לתסקיר בודק מוסמך, רישוי וביטוח. קריאות תקלה מהצ׳קליסט או מהשטח, כרטיס עבודה עם חלקים, שעות, עלות ותמונות. כלי שפג לו תוקף או שנכשל בבדיקה נחסם להשכרה.', who:'Claude'},
+      {t:'שלב 7: תחזוקה', d:'תוכנית טיפולים לכל דגם: לפי שעות מנוע, לפי זמן ולפי מספר השכרות. מעקב תוקף לתסקיר בודק מוסמך, רישוי וביטוח. קריאות תקלה מהצ׳קליסט או מהשטח, שיבוץ רכב שירות לתקלה אצל לקוח, כרטיס עבודה עם חלקים, שעות, עלות ותמונות. כלי שפג לו תוקף או שנכשל בבדיקה נחסם להשכרה.', who:'Claude'},
       {t:'שלב 8: לוח בקרה ודוחות', d:'מה יוצא היום, מה חוזר, מה באיחור ומה בטיפול. ניצולת והכנסה לכל כלי, עלות תחזוקה מול הכנסה, כלים שלא הושכרו 90 יום, ביקוש שנדחה כי לא היה כלי זמין, ונזקים לפי לקוח.', who:'Claude'},
       {t:'שלב 9: פיילוט ופריסה', d:'פיילוט על קטגוריה אחת או שתיים (למשל במות הרמה וכלים חשמליים קטנים), במקביל לשיטה הקיימת. אחרי אישור הלקוח: הדבקת QR על כל הצי, הדרכת העובדים והרחבה לכל הקטגוריות.', who:'שנינו והלקוח'},
     ],
@@ -1241,6 +1241,11 @@ const IDEAS = [
       'חיבור לפריוריטי: לקוחות נקראים, מסמכי חיוב נכתבים',
       'מיקום ושעות מנוע לכלים הכבדים (איתוראן או חלופה)',
       'תחזוקה: תוכניות טיפול, קריאות תקלה, כרטיסי עבודה, תוקף תסקירים, רישוי וביטוח',
+      'ליסינג תפעולי ומימוני: חוזה ארוך עם חיוב חודשי',
+      'מפעיל מוסמך כשירות בתשלום: שיבוץ, שעות ותוקף הרישיון שלו',
+      'אזורי שירות: אילת, הערבה, ים המלח ומצפה רמון, עם מחיר הובלה לכל אזור',
+      'קריאות שירות בשטח ושיבוץ רכבי השירות',
+      'סימון כלי למכירה ביד שנייה, והוצאה מסודרת מהצי כשנמכר',
       'לוח בקרה ודוחות ניצולת, הכנסה ועלות לכל כלי',
       'הרשאות לפי תפקיד ויומן של כל פעולה',
       'עברית, מימין לשמאל, מהמחשב ומהטלפון',
@@ -1251,7 +1256,8 @@ const IDEAS = [
       'אזור אישי ללקוח והזמנה באינטרנט (שלב 2)',
       'תכנון מסלולי הובלה וניהול נהגים',
       'התקנת חומרה על הכלים: באחריות ספק הטלמטיקה',
-      'מכירת כלים משומשים מהצי (רק סימון "יצא מהצי")',
+      'חנות אינטרנט לכלים יד שנייה (המכירה עצמה נעשית כמו היום)',
+      'מעבדת התיקונים ללקוחות חיצוניים, ושאר מחלקות הקבוצה',
       'זיהוי נזקים אוטומטי מתמונות (אפשר לשקול בשלב 2)',
     ],
     risks: [
@@ -1271,8 +1277,8 @@ const IDEAS = [
       'גודל: כמה כלים בצי, כמה מהם כבדים, כמה השכרות ביום, וכמה עובדים במחלקה?',
       'פריוריטי: איזו גרסה, בענן או על שרת אצלם, האם יש רישיון API, ומי המיישם שלהם?',
       'איתוראן: כבר מותקן על הכלים? על כמה? ומי איש הקשר שלהם שם?',
-      'לוגו וצבעים: לא הצלחתי להגיע מכאן ללוגו של החברה. תוכל לשלוח קובץ? במוקאפ יש בינתיים צבע זמני אחד.',
-      'האם החברה מובילה כלים לאתר ומספקת מפעיל, או שהלקוח תמיד אוסף בעצמו?',
+      'כלי הצמ"ה מושכרים תחת אמבול שירותים. המערכת משרתת את שתי החברות? ומאיזו חברה בפריוריטי יוצא החיוב של כל השכרה?',
+      'ליסינג מימוני: איך הוא מנוהל היום, ומי מחשב את התשלומים? ייתכן שעדיף להשאיר את החישוב בפריוריטי ורק לעקוב אחרי הכלי.',
       'האם הלקוח יסכים לעלות שוטפת של כמה עשרות דולרים בחודש לתשתית?',
     ],
     sources: [
@@ -1286,25 +1292,38 @@ const IDEAS = [
       {name:'הודעות ללקוח', what:'העתק חוזה, תזכורת יום לפני ההחזרה, התראת איחור', how:'מייל דרך Resend. SMS או וואטסאפ דרך ספק בתשלום לפי הודעה', cost:'מייל 0₪, SMS בתשלום', rel:'גבוהה', phase:'מייל בפיילוט'},
     ],
     notes: [
+      {title:'מה למדתי מהאתר של החברה', items:[
+        'קבוצת המחסן למקצוען פועלת מ-2007, עם מעל 100 עובדים ומחלקות רבות. מחלקת ההשכרות היא אחת מהן.',
+        'אזור השירות של ההשכרות: אילת, הערבה, ים המלח ומצפה רמון. כלומר הרבה כלים עובדים רחוק מהחצר.',
+        'קטלוג ההשכרה באתר: 18 קטגוריות. בין השאר במות הרמה, גנרטורים, יעה אופני זעיר, מלגזות, כלי חפירה, מכבשים ומהדקי אדמה, מדחסים, רתכות, משאבות, קידוח וניסור בטון, ליטוש, פיגומים וסולמות, כלים חשמליים, ציוד מגן.',
+        'כלי הצמ"ה, המלגזות והמנופים מושכרים תחת אמבול שירותים, עם כלים של Caterpillar, JCB, Volvo, Bomag, Kubota ואחרים.',
+        'מוצע ליסינג תפעולי או מימוני, לטווח קצר ולטווח ארוך.',
+        'החברה מספקת מפעיל מוסמך עם רישיון לפי דרישת הלקוח.',
+        'יש מערך שירות עם רכבי שירות, שנותן מענה לתקלות בשטח לאורך כל תקופת ההשכרה.',
+        'הצוות מדריך את הלקוח על שימוש נכון ובטוח בכלי.',
+        'כל הכלים שבהשכרה מוצעים גם למכירה ביד שנייה.',
+        'לקבוצה יש מעבדת תיקונים משלה, ומחלקת בטיחות ועבודה בגובה שמעבירה קורסים.',
+        'מספרי הדגמים באתר הם קטלוג, לא גודל הצי. את גודל הצי צריך לקבל מהלקוח.',
+      ]},
       {title:'סוגי השכרה וכללי חישוב', items:[
         'שעתי: בעיקר לכלים כבדים. לפי שעון, או לפי שעות מנוע בפועל (מונה ביציאה ובחזרה, או מהטלמטיקה). עם מינימום שעות.',
         'חצי יום ויומי: צריך להחליט מה זה "יום": 24 שעות מרגע היציאה, או עד פתיחת החנות למחרת. ושעת חסד לפני שמחייבים איחור.',
         'סוף שבוע: יציאה ביום חמישי או שישי וחזרה ביום ראשון, בתעריף מיוחד.',
         'שבועי וחודשי: להחליט אם חודש הוא 30 יום או חודש קלנדרי, ואם שבתות וחגים נספרים.',
-        'שנתי: בפועל חכירה. חיוב חודשי קבוע, טיפולים כלולים, וכלי חלופי כשיש תקלה.',
+        'שנתי וליסינג: באתר החברה מוצע ליסינג תפעולי או מימוני. תפעולי: חיוב חודשי קבוע, טיפולים כלולים, וכלי חלופי כשיש תקלה. מימוני: לוח תשלומים, ואת הכללים החשבונאיים קובע רואה החשבון.',
         'התעריף המשתלם: כשמספר הימים עובר את הסף (למשל 4 ימים עולים יותר משבוע), המערכת עוברת לבד לתעריף הזול יותר, או מתריעה. לפי מה שהלקוח יחליט.',
         'הארכה: נרשמת עם מי ביקש, מי אישר ומתי. נבדקת מול שריונים קיימים לאותו כלי.',
         'החזרה מוקדמת: מחשבים מחדש לפי הזמן בפועל, או מחייבים לפי ההתחייבות. החלטה של הלקוח.',
         'איחור: חיוב אוטומטי לפי כלל שנקבע, והתראה לדלפק וללקוח.',
         'השכרה ארוכה: חיוב ביניים כל חודש, לא רק בסוף.',
-        'תוספות: הובלה לפי אזור (אילת, הערבה), מפעיל, דלק חסר, ניקוי, מתכלים (דיסקים, מקדחים, איזמלים), כיסוי נזקים באחוזים, פיקדון.',
+        'תוספות: הובלה לפי אזור (אילת, הערבה, ים המלח, מצפה רמון), מפעיל מוסמך לפי שעה או יום, דלק חסר, ניקוי, מתכלים (דיסקים, מקדחים, איזמלים), כיסוי נזקים באחוזים, פיקדון.',
         'מחירון לפי סוג לקוח: פרטי, קבלן, הסכם מסגרת. הנחות מעל סף דורשות אישור מנהל.',
       ]},
       {title:'מבנה הצי: ארבעה סוגי פריטים', items:[
-        'כבד (במת הרמה, שופל, מחפרון, מלגזה, גנרטור גדול): יחידה עם מספר שלדה או רישוי, מונה שעות, טלמטיקה, צ׳קליסט מלא, תסקירים, ביטוח, ובדרך כלל הובלה.',
-        'בינוני (מהדק אדמה, מערבל בטון, מסור רצפה, מדחס, גנרטור קטן): יחידה עם מספר סידורי ו-QR, צ׳קליסט בינוני, בדיקת דלק ושמן.',
+        'כבד (במת הרמה, יעה אופני זעיר, כלי חפירה, מלגזה, מגדל תאורה, גנרטור גדול): יחידה עם מספר שלדה או רישוי, מונה שעות, טלמטיקה, צ׳קליסט מלא, תסקירים, ביטוח, ובדרך כלל הובלה.',
+        'בינוני (מהדק אדמה ומכבש, מדחס, רתכת, משאבה, מכונת ליטוש בטון, מקדח יהלום, גנרטור קטן): יחידה עם מספר סידורי ו-QR, צ׳קליסט בינוני, בדיקת דלק ושמן.',
         'קטן (פטישון, מברגה, דיסק, לייזר): יחידה עם QR, יוצאת כערכה (מזוודה, מטען, סוללות, ידית), צ׳קליסט של חצי דקה.',
-        'בכמות, בלי מספר סידורי (פיגומים, גדרות, כבלים מאריכים, תמוכות): נספרים. יצאו 40, חזרו 38.',
+        'בכמות, בלי מספר סידורי (פיגומים, סולמות, ציוד מגן ובטיחות, כבלים מאריכים): נספרים. יצאו 40, חזרו 38.',
         'אביזרים ומתכלים מקושרים לדגם: מה חובה שייצא עם הכלי, מה אפשר להוסיף, וכמה עולה כל פריט אם לא חזר.',
         'לכל יחידה: תאריך ומחיר רכישה, אחריות יצרן, ספק, ומיקום קבוע בחצר או במדף.',
       ]},
@@ -1312,7 +1331,7 @@ const IDEAS = [
         'זמין · משוריין · בהכנה ליציאה · מושכר · באיחור',
         'חזר, ממתין לבדיקה · בניקוי · בטיפול או בתיקון',
         'מושבת מטעמי בטיחות (תסקיר פג, נכשל בצ׳קליסט): אי אפשר להשכיר עד שמנהל משחרר.',
-        'אבוד או נגנב · יצא מהצי',
+        'אבוד או נגנב · מוצע למכירה (ועדיין מושכר) · נמכר, יצא מהצי',
         'כל מעבר נרשם עם מי ומתי. מהרישום הזה נגזרים דוח הניצולת וימי ההשבתה.',
       ]},
       {title:'יציאה ללקוח: צ׳קליסט ותמונות', items:[
@@ -1334,7 +1353,7 @@ const IDEAS = [
         'החיוב הסופי מחושב לבד: ימים או שעות בפועל, איחור, חוסרים, דלק, ניקוי. נזק מקבל הערכת עלות, ומנהל מאשר לפני החיוב.',
         'אחרי הבדיקה הכלי עובר לסטטוס הנכון: זמין, לניקוי או לטיפול.',
         'חזרה חלקית: חלק מהכלים שבחוזה חוזרים, והשאר ממשיכים.',
-        'החלפה באמצע השכרה: כלי שהתקלקל בשטח מוחלף, והלקוח לא מחויב על זמן ההשבתה.',
+        'תקלה אצל הלקוח: נפתחת קריאת שירות, משובץ רכב שירות, והטכנאי מתעד מהטלפון מה תוקן. אם הכלי מוחלף, הלקוח לא מחויב על זמן ההשבתה.',
         'איסוף מהשטח: הנהג עושה את הבדיקה באתר, מהטלפון.',
         'מחלוקת: אם הלקוח לא מסכים, מסמנים "סירב לחתום" עם הערה. התמונות נשארות.',
       ]},
@@ -1368,6 +1387,7 @@ const IDEAS = [
         'מסמכים עם תוקף: תסקיר בודק מוסמך, רישוי, ביטוח, כיול (למשל ללייזר). התראה 30, 14 ו-7 ימים מראש.',
         'כלי שהתוקף שלו פג, או שהגיע למועד טיפול מחייב, נחסם להשכרה אוטומטית.',
         'קריאת תקלה נפתחת מהצ׳קליסט, מעובד, או מלקוח שמתקשר מהשטח. עם תמונות, חומרה ואחראי.',
+        'הטיפולים נעשים במעבדה של החברה, ברכבי השירות בשטח, או במוסך חיצוני. כל אחד מהם מתעד באותו כרטיס עבודה.',
         'כרטיס עבודה: מה בוצע, חלקים שהוחלפו, שעות עבודה, עלות, מוסך חיצוני אם היה, תמונות לפני ואחרי, ומי אישר להחזיר את הכלי לשירות.',
         'היסטוריה מלאה לכל כלי: השכרות, נזקים, טיפולים ועלויות, מיום הרכישה.',
         'מכאן נגזר לכל כלי: כמה הכניס, כמה עלה להחזיק אותו, ומתי כדאי להחליף.',
@@ -1385,6 +1405,7 @@ const IDEAS = [
         'דלפק השכרות: לקוחות, הצעות, שריונים, חוזים.',
         'חצר ומחסן: הכנה, יציאה וחזרה, תמונות.',
         'נהג: מסירה ואיסוף בשטח.',
+        'מפעיל: רואה את השיבוצים שלו ומדווח שעות עבודה.',
         'טכנאי: קריאות תקלה וכרטיסי עבודה.',
         'מנהל המחלקה: מחירון, צ׳קליסטים, אישור הנחות ונזקים, שחרור כלי מושבת, דוחות.',
         'הנהלת חשבונות: צפייה, תור השליחה לפריוריטי ודוח ההתאמה.',
@@ -1396,7 +1417,9 @@ const IDEAS = [
         'מה נחשב אצלכם יום השכרה? מה קורה באיחור של שעה, ובסוף שבוע?',
         'איך נקבע היום פיקדון, ומי מאשר הנחה?',
         'מה קורה כשכלי חוזר עם נזק? מי מעריך, ומי מחייב?',
-        'אילו כלים יוצאים עם מפעיל או עם הובלה שלכם?',
+        'איך משבצים היום מפעיל, הובלה ורכב שירות, ומי מתמחר אותם?',
+        'איך מתחלקת העבודה בין מחלקת ההשכרות לאמבול שירותים, ומי מחייב מה?',
+        'כלי שנמכר ביד שנייה: מי מחליט, ואיך הוא יוצא מהמלאי?',
         'אילו בדיקות ותסקירים אתם מנהלים היום, ואיפה הם רשומים?',
         'כמה כלים נעלמו או לא חזרו בשנה האחרונה?',
         'מי אצלכם עובד עם טלפון בחצר, ובאילו שפות?',
@@ -1405,14 +1428,16 @@ const IDEAS = [
       ]},
       {title:'עיצוב', items:[
         'רקע לבן, הרבה אוויר, כרטיסים עם פינות עגולות, טקסט גדול וברור. בסגנון של אפליקציות אפל.',
-        'צבע מותג אחד, מהלוגו של החברה, רק לכפתור הראשי ולהדגשות. כל השאר לבן, אפור ושחור.',
+        'הצבעים מהלוגו: צהוב #F8BF14, שחור ולבן. זה גם צבע ההדגשה באתר של החברה.',
+        'צהוב על לבן לא נקרא כטקסט. לכן הצהוב הוא תמיד מילוי (כפתור ראשי, פס התקדמות, סימון), והכיתוב עליו שחור. הטקסט והאייקונים שחורים. כל השאר לבן ואפור.',
         'צבעי סטטוס קבועים בכל המערכת: ירוק זמין, כחול מושכר, כתום דורש תשומת לב, אדום איחור או מושבת.',
         'במסכי החצר: כפתורים גדולים לעבודה ביד אחת, וניגודיות שנקראת גם בשמש של אילת.',
-        'במוקאפ כאן צבע המותג זמני (כתום). הוא מוגדר במקום אחד ויוחלף כשיגיע הלוגו.',
+        'צהוב הוא גם צבע של אזהרה. לכן התראות במערכת הן כתומות או אדומות עם אייקון, ולא צהובות.',
       ]},
       {title:'טכנולוגיה ועלות (הצעה)', items:[
         'אתר שמתנהג כאפליקציה בטלפון (נפתח מאייקון במסך הבית), בלי חנות אפליקציות ובלי עמלות.',
         'אותה ערכה שאנחנו מכירים מ-work.aura-c.co.il: React, TypeScript, Supabase, Netlify. אבל פרויקט וריפו נפרדים לגמרי, של הלקוח.',
+        'קטלוג ההשכרה באתר החברה (WooCommerce, אתר שאנחנו בנינו) הוא נקודת פתיחה: שמות הדגמים, התמונות והקטגוריות מיובאים משם.',
         'פיילוט: אפשר על החבילות החינמיות. בעבודה אמיתית: Supabase בתשלום, כ-25$ לחודש, בגלל גיבויים.',
         'תמונות ב-Cloudflare R2: 10GB חינם, ואחר כך סנטים ל-GB. חישוב לדוגמה בלבד: 20 השכרות ביום, 8 תמונות בכל אחת, 300KB לתמונה, יוצא כ-1.4GB בחודש.',
         'כמה זמן שומרים תמונות וחוזים: לקבוע עם היועץ המשפטי.',
@@ -1430,19 +1455,20 @@ const IDEAS = [
       ]},
       {title:'מה בפיילוט ומה בשלב 2', items:[
         'פיילוט: קטלוג ו-QR, מחירון, חוזה וחתימה, יציאה וחזרה עם תמונות, לוח זמינות, תחזוקה ותוקף מסמכים, חיוב לפריוריטי, לוח בקרה בסיסי. על קטגוריה אחת או שתיים.',
-        'שלב 2: טלמטיקה מלאה, חיוב מחזורי אוטומטי, הודעות SMS או וואטסאפ, אזור אישי ללקוח והזמנה באינטרנט, דוחות מתקדמים.',
+        'שלב 2: טלמטיקה מלאה, חיוב מחזורי אוטומטי, הודעות SMS או וואטסאפ, אזור אישי ללקוח, דוחות מתקדמים.',
+        'שלב 2: בקשת השכרה מהאתר של החברה נכנסת ישר למערכת כהצעה, עם זמינות אמיתית.',
       ]},
       {title:'מקורות שבדקתי', items:[
         'תיעוד ה-REST API של פריוריטי: https://prioritysoftware.github.io/restapi',
         'המוסד לבטיחות ולגיהות, תדירות בדיקות למתקני הרמה: https://www.osh.org.il',
-        'פרטי העסק (מכירה, השכרה ותיקון כלים, אזור התעשייה באילת): https://www.d.co.il/80374077/21150/',
-        'לאיתוראן לא מצאתי תיעוד ציבורי. לאתר של החברה וללוגו לא הצלחתי להגיע מכאן.',
+        'אתר החברה, עמוד השכרת כלי עבודה ועמוד אמבול השכרות: https://www.hml-pro.co.il',
+        'לאיתוראן לא מצאתי תיעוד ציבורי.',
       ]},
     ],
-    mockNote: 'מוקאפ להמחשה בלבד, לא העיצוב הסופי. כל הלקוחות, מספרי הכלים, המחירים, התאריכים והמספרים מומצאים. צבע המותג (כתום) זמני, עד שיגיע הלוגו של החברה. למעלה: לוח הבקרה במחשב. למטה, מימין לשמאל: השכרה חדשה, יציאה ללקוח, חזרה, וכרטיס כלי.',
+    mockNote: 'מוקאפ להמחשה בלבד, לא העיצוב הסופי. כל הלקוחות, מספרי הכלים, המחירים, התאריכים והמספרים מומצאים. הלוגו והצבעים (צהוב, שחור ולבן) נלקחו מהאתר של החברה. למעלה: לוח הבקרה במחשב. למטה, מימין לשמאל: השכרה חדשה, יציאה ללקוח, חזרה, וכרטיס כלי.',
     mockup: `
       <style>
-      .rf{--rb:#f26a1b;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Heebo,sans-serif;color:#1d1d1f;display:flex;flex-direction:column;gap:30px;align-items:center;width:100%;min-width:0;line-height:1.45}
+      .rf{--rb:#f8bf14;--rk:#111111;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Heebo,sans-serif;color:#1d1d1f;display:flex;flex-direction:column;gap:30px;align-items:center;width:100%;min-width:0;line-height:1.45}
       .rf *{box-sizing:border-box}
       .rf-cap{font-size:12px;color:#6e6e73;text-align:center;margin:0 0 8px;font-weight:600}
       .rf-wrap{max-width:100%;min-width:0}
@@ -1459,10 +1485,10 @@ const IDEAS = [
       .rf-line{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e6e6ea;font-size:12.5px}
       .rf-line:last-child{border-bottom:0}
       .rf-line>span:first-child{min-width:0}
-      .rf-btn{background:var(--rb);color:#fff;border-radius:13px;padding:11px;text-align:center;font-weight:700;margin-top:12px;font-size:14px}
+      .rf-btn{background:var(--rb);color:var(--rk);border-radius:13px;padding:11px;text-align:center;font-weight:700;margin-top:12px;font-size:14px}
       .rf-seg{display:flex;background:#e9e9ec;border-radius:10px;padding:2px;margin:8px 0 4px}
       .rf-seg span{flex:1;text-align:center;font-size:12px;padding:5px 0;border-radius:8px;color:#6e6e73}
-      .rf-seg span.on{background:#fff;color:#1d1d1f;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+      .rf-seg span.on{background:var(--rb);color:var(--rk);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
       .rf-tip{font-size:11.5px;color:#6e6e73;margin:8px 2px 0}
       .rf-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
       .rf-ph div{aspect-ratio:1;border-radius:11px;background:linear-gradient(145deg,#d9d9df,#bdbdc6);position:relative;display:flex;align-items:flex-end;justify-content:center;font-size:10.5px;color:#fff;padding-bottom:5px;font-weight:600}
@@ -1475,13 +1501,14 @@ const IDEAS = [
       .rf-ck.no{background:#c81e2b}.rf-ck.em{background:#fff;border:1.5px solid #c7c7cc}
       .rf-bar{height:6px;border-radius:9px;background:#e6e6ea;overflow:hidden;margin-top:8px}
       .rf-bar i{display:block;height:100%;background:var(--rb);border-radius:9px}
+      .rf-btn.k{background:var(--rk);color:#fff}
       .rf-sign{border:1.5px dashed #c7c7cc;border-radius:12px;height:64px;margin-top:10px;position:relative;font-size:11px;color:#6e6e73;padding:5px 9px}
       .rf-sign svg{position:absolute;inset:24px 30px 6px 30px;width:calc(100% - 60px);height:34px}
       .rf-top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #e8e8ed;flex-wrap:wrap}
-      .rf-logo{width:28px;height:28px;border-radius:8px;background:var(--rb);flex:none}
+      .rf-logo{height:30px;width:auto;border-radius:5px;flex:none;display:block}
       .rf-nav{display:flex;gap:2px;flex-wrap:wrap;font-size:13px}
       .rf-nav span{padding:5px 11px;border-radius:8px;color:#6e6e73}
-      .rf-nav span.on{background:#f5f5f7;color:#1d1d1f;font-weight:600}
+      .rf-nav span.on{background:var(--rk);color:#fff;font-weight:600}
       .rf-body{padding:18px}
       .rf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:14px}
       .rf-kpi{background:#f5f5f7;border-radius:14px;padding:12px 14px}
@@ -1497,7 +1524,7 @@ const IDEAS = [
       .rf-gt i{position:absolute;top:2px;bottom:2px;border-radius:5px;font-style:normal;font-size:10px;color:#fff;padding:0 6px;overflow:hidden;white-space:nowrap;line-height:16px}
       .rf-map{height:96px;border-radius:12px;margin-top:10px;position:relative;overflow:hidden;background:linear-gradient(#eef3f8,#e3ecf4)}
       .rf-map::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 46%,#fff 46%,#fff 50%,transparent 50%),linear-gradient(20deg,transparent 60%,#fff 60%,#fff 64%,transparent 64%)}
-      .rf-pin{position:absolute;top:38%;left:54%;width:14px;height:14px;border-radius:50%;background:var(--rb);border:3px solid #fff;box-shadow:0 0 0 7px rgba(242,106,27,.22)}
+      .rf-pin{position:absolute;top:38%;left:54%;width:16px;height:16px;border-radius:50%;background:var(--rb);border:3px solid var(--rk);box-shadow:0 0 0 7px rgba(248,191,20,.30)}
       .rf-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
       .rf-3 div{background:#f5f5f7;border-radius:11px;padding:8px 6px;text-align:center}
       .rf-3 b{display:block;font-size:16px;letter-spacing:-.01em}
@@ -1508,8 +1535,8 @@ const IDEAS = [
           <p class="rf-cap">לוח בקרה · מחשב בדלפק</p>
           <div class="desk">
             <div class="rf-top">
-              <span class="rf-logo"></span>
-              <b style="font-size:14px">המחסן למקצוען · השכרות</b>
+              <img class="rf-logo" alt="המחסן למקצוען" src="data:image/png;base64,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">
+              <b style="font-size:14px">השכרות</b>
               <div class="rf-nav"><span class="on">היום</span><span>צי</span><span>השכרות</span><span>תחזוקה</span><span>דוחות</span></div>
             </div>
             <div class="rf-body">
@@ -1558,13 +1585,13 @@ const IDEAS = [
               </div>
               <div class="rf-card">
                 <div class="rf-line"><span><b>במת מספריים 10 מ׳</b><br><span class="rf-s">BH-07 · זמינה · תסקיר בתוקף</span></span><span class="rf-pill gr">נסרק</span></div>
-                <div class="rf-seg"><span>שעה</span><span class="on">יום</span><span>שבוע</span><span>חודש</span><span>שנה</span></div>
+                <div class="rf-seg"><span>שעה</span><span class="on">יום</span><span>שבוע</span><span>חודש</span><span>ליסינג</span></div>
                 <div class="rf-line"><span>יציאה</span><b>א׳ 29.11 · 07:30</b></div>
                 <div class="rf-line"><span>חזרה</span><b>ד׳ 2.12 · 07:30</b></div>
               </div>
               <div class="rf-card">
                 <div class="rf-line"><span>3 ימים × 450₪</span><b>1,350₪</b></div>
-                <div class="rf-line"><span>הובלה הלוך וחזור · אילת</span><b>300₪</b></div>
+                <div class="rf-line"><span>הובלה הלוך וחזור · אזור אילת</span><b>300₪</b></div>
                 <div class="rf-line"><span>כיסוי נזקים 8%</span><b>108₪</b></div>
                 <div class="rf-line"><span><b>סה״כ לחיוב</b></span><b style="font-size:15px">1,758₪</b></div>
                 <div class="rf-line"><span>פיקדון (לא מחויב)</span><b>2,000₪</b></div>
@@ -1628,7 +1655,7 @@ const IDEAS = [
                 <div class="rf-line"><span>ניקוי</span><b>60₪</b></div>
                 <div class="rf-line"><span>נזק למעקה</span><span class="rf-pill gr">ממתין לאישור מנהל</span></div>
               </div>
-              <div class="rf-btn">סגירה ושליחה לפריוריטי</div>
+              <div class="rf-btn k">סגירה ושליחה לפריוריטי</div>
             </div>
           </div>
           <div class="rf-wrap">
@@ -1636,10 +1663,10 @@ const IDEAS = [
             <div class="phone">
               <div class="bar"></div>
               <p class="rf-h">שופל SH-02</p>
-              <p class="rf-s">מעמיס אופני · שנת 2022 · נרכש 3.2022</p>
+              <p class="rf-s">יעה אופני · אמבול שירותים · נרכש 3.2022</p>
               <p style="margin:8px 0 0"><span class="rf-pill bl">מושכר</span> <span class="rf-pill gr">חודשי · חוזר 14.12</span></p>
               <div class="rf-map"><span class="rf-pin"></span></div>
-              <p class="rf-tip">איתוראן · עודכן לפני 12 דקות · אתר לדוגמה, אילת</p>
+              <p class="rf-tip">איתוראן · עודכן לפני 12 דקות · אתר לדוגמה, הערבה</p>
               <div class="rf-3">
                 <div><b>3,412</b><small>שעות מנוע</small></div>
                 <div><b>46</b><small>שעות בהשכרה</small></div>
@@ -1663,6 +1690,8 @@ const IDEAS = [
     feedback: [
       {date:'2026-11-28', from:'אתה', text:'רעיון: מערכת לניהול צי מחלקת ההשכרות של המחסן למקצוען באילת. השכרת כל סוגי הכלים, מבמת הרמה, שופל ומהדק אדמה ועד פטישון ומברגה. לחשוב על כל הפרטים הקטנים: סוגי השכרה שונים (שעתי, יומי, חודשי, שנתי), התממשקות לפריוריטי לחיוב לקוחות, התממשקות לאיתוראן או למערכת דומה עם נתוני הכלי, שעות ומיקום, צילומי כלים לפני יציאה לשטח, צ׳קליסט לפני יציאת הכלי ללקוח, וצ׳קליסט כשהכלי חוזר, כולל תמונות, תיעוד ואביזרים. צריך לאפיין כמו שצריך מול הלקוח ולהציע פתרון מקיף לניהול הצי, כולל הגדרות תחזוקה ותיעוד התחזוקה. עיצוב: צבעים מהלוגו של החברה, אבל נקי, ברור, אפליקטיבי, בסגנון אפל, רקע לבן.'},
       {date:'2026-11-28', from:'Claude', text:'תוכנית ראשונית: מערכת נפרדת ללקוח, שעובדת מהמחשב בדלפק ומהטלפון בחצר. עשרה שלבים, מאפיון מול הלקוח ועד פריסה, ופירוט של סוגי ההשכרה וכללי החישוב, מבנה הצי, יציאה וחזרה עם תמונות, פריוריטי, טלמטיקה, תחזוקה, דוחות והרשאות. נוספו רשימת שאלות לפגישת האפיון ומוקאפ של חמישה מסכים על רקע לבן. שלושה דברים לא הצלחתי לאמת מכאן: הלוגו והצבעים של החברה (במוקאפ צבע זמני), ממשק הנתונים של איתוראן, והגרסה והרישיון של הפריוריטי אצל הלקוח. הערכה: 17-24 שבועות. השאלה הכי חשובה: האם הלקוח כבר ביקש את זה, ומה המודל המסחרי.'},
+      {date:'2026-11-28', from:'אתה', text:'פרטי החברה: https://hml-pro.co.il'},
+      {date:'2026-11-28', from:'Claude', text:'קראתי את האתר. הלוגו והצבעים (צהוב #F8BF14, שחור ולבן) נכנסו למוקאפ במקום הצבע הזמני. מהאתר נוספו לתוכנית: אזור שירות עד ים המלח ומצפה רמון, ליסינג תפעולי ומימוני, מפעיל מוסמך כשירות, רכבי שירות לתקלות בשטח, מכירת כלי ההשכרה ביד שנייה, וייבוא קטלוג ההשכרה מהאתר. שאלת הלוגו ושאלת המפעיל נסגרו. נוספו שתי שאלות: איך מתחלקים החיוב והעבודה בין מחלקת ההשכרות לאמבול שירותים, ואיך מנוהל הליסינג המימוני.'},
     ],
   },
 ];

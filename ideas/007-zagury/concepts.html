@@ -207,6 +207,61 @@ button{cursor:pointer}
 .sec-kg span{color:var(--mut);font-weight:600}
 #secCv{aspect-ratio:1;background:var(--paper);border-radius:clamp(18px,2.4vw,30px)}
 
+/* ---- 3D concepts 07-09 ---- */
+.c3{display:block;width:100%;max-width:100%;touch-action:pan-y;cursor:grab}
+.c3:active{cursor:grabbing}
+.no3{padding:40px 16px;text-align:center;color:var(--mut)}
+#c4d{aspect-ratio:16/9;border-radius:clamp(12px,1.6vw,20px)}
+@media(max-width:700px){#c4d{aspect-ratio:4/5}}
+.gantt{position:relative;display:grid;gap:7px;direction:ltr}
+.reads b.he{white-space:normal;font-size:clamp(15px,1.6vw,20px)}
+@media(max-width:560px){#p-4d .reads{grid-template-columns:repeat(2,minmax(0,1fr))}#p-4d .reads div:nth-child(2){grid-column:1/-1;order:3}}
+.g-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}
+.g-row span{font-size:13px;color:var(--mut);direction:rtl;text-align:right}
+.g-track{position:relative;height:12px;background:var(--white);border-radius:6px}
+.g-track i{position:absolute;top:0;bottom:0;border-radius:6px}
+.g-head{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--hot);left:calc(94px + (100% - 94px) * var(--t,0));pointer-events:none;z-index:1}
+/* 08 studio */
+.dk{background:#0b0b0c;color:#f5f5f7}
+.dk .snav{border-bottom:1px solid rgba(255,255,255,.1)}
+.dk .snav nav{color:#f5f5f7}
+.dk .wm,.sc .wm{color:#f5f5f7}
+.dk .wm i,.sc .wm i{background:#f5f5f7;color:#0b0b0c}
+.dk .l-h1 em,.sc .l-h1 em{color:#86868b}
+.dk .l-sub,.sc .l-sub{color:#a1a1a6}
+.dk .pill,.sc .pill{background:#f5f5f7;color:#0b0b0c}
+.dk .pill.o{background:transparent;color:#f5f5f7;box-shadow:inset 0 0 0 1.5px #f5f5f7}
+.dk .cta{justify-content:center}
+.ex{position:relative}
+#cEx{aspect-ratio:16/8}
+@media(max-width:700px){#cEx{aspect-ratio:1}}
+.ex-lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ex-lab span{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(245,245,247,.92);color:#0b0b0c;opacity:0}
+.ex-legend{display:none;margin:12px 0 0;padding:0;list-style:none;columns:2;column-gap:20px;font-size:13px;color:#a1a1a6}
+.ex-legend li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:600px){.ex-lab{display:none}.ex-legend{display:block}}
+.ex-ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding-block:14px 0}
+.ex-ctl input{width:min(100%,380px);accent-color:#fad405}
+.ex-reads{display:flex;gap:16px 40px;justify-content:center;flex-wrap:wrap;padding-block:20px 22px}
+.ex-reads small{display:block;font-size:12px;color:#86868b;text-align:center}
+.ex-reads b{display:block;font-size:22px;font-weight:700;text-align:center;direction:ltr}
+.ex-reads b.he{direction:rtl}
+/* 09 scan */
+.sc{position:relative;background:#050506;color:#f5f5f7;overflow:hidden}
+#cSc{height:clamp(600px,72vw,800px)}
+.sc .snav{position:absolute;inset:0 0 auto 0;z-index:2}
+.sc-copy{position:absolute;inset:0 0 auto 0;pointer-events:none;padding-block:clamp(80px,8vw,110px) 0}
+.sc-copy .wrap{display:grid;gap:12px;justify-items:start}
+.sc .l-h1{font-size:clamp(36px,5.4vw,78px)}
+.sc .l-sub{max-width:36ch}
+.sc-hud{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(5,5,6,.9) 40%)}
+.sc-hud .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:flex-end;padding-block:30px 18px}
+.sc-hud small{display:block;font-family:var(--mono);font-size:11px;color:#86868b}
+.sc-hud b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(16px,2vw,24px);color:#fad405;direction:ltr;text-align:right;white-space:nowrap}
+.sc-hud b.he{font-family:var(--body);direction:rtl}
+.sc-hud .run{flex:1;min-width:220px;margin:0}
+.sc-hud .run input{accent-color:#fad405}
+
 /* footer */
 .foot{border-top:1px solid var(--line)}
 .foot .wrap{padding-block:26px 40px;display:grid;gap:10px}
@@ -215,14 +270,17 @@ button{cursor:pointer}
 </style>
 
 <div class="bar"><div class="wrap">
-  <b>זגורי מטאל · 6 כיוונים לדף הבית</b>
+  <b>זגורי מטאל · 9 כיוונים לדף הבית</b>
   <div class="tabs" role="tablist" aria-label="כיווני עיצוב">
     <button class="tab" role="tab" id="tab-assembly" aria-controls="p-assembly" aria-selected="true" data-v="assembly"><span>01</span>הרכבה</button>
     <button class="tab" role="tab" id="tab-xray" aria-controls="p-xray" aria-selected="false" data-v="xray"><span>02</span>רנטגן</button>
     <button class="tab" role="tab" id="tab-hoist" aria-controls="p-hoist" aria-selected="false" data-v="hoist"><span>03</span>מעלית</button>
-    <button class="tab" role="tab" id="tab-cnc" aria-controls="p-cnc" aria-selected="false" data-v="cnc"><span>04</span>קו CNC</button>
+    <button class="tab" role="tab" id="tab-cnc" aria-controls="p-cnc" aria-selected="false" data-v="cnc"><span>04</span><bdi>קו CNC</bdi></button>
     <button class="tab" role="tab" id="tab-spec" aria-controls="p-spec" aria-selected="false" data-v="spec"><span>05</span>מפרט</button>
     <button class="tab" role="tab" id="tab-section" aria-controls="p-section" aria-selected="false" data-v="section"><span>06</span>חתך</button>
+    <button class="tab" role="tab" id="tab-4d" aria-controls="p-4d" aria-selected="false" data-v="4d"><span>07</span><bdi>4D</bdi></button>
+    <button class="tab" role="tab" id="tab-explode" aria-controls="p-explode" aria-selected="false" data-v="explode"><span>08</span>פיצוץ</button>
+    <button class="tab" role="tab" id="tab-scan" aria-controls="p-scan" aria-selected="false" data-v="scan"><span>09</span>סריקה</button>
   </div>
 </div></div>
 
@@ -444,11 +502,89 @@ button{cursor:pointer}
   </div>
 </main>
 
+<!-- ================= 07 ================= -->
+<main id="p-4d" role="tabpanel" aria-labelledby="tab-4d" hidden>
+  <section class="brief"><div class="wrap">
+    <div><h2>07 · 4D</h2><p>תלת-ממד ועוד ציר זמן. מודל של מגדל פלדה, ומתחתיו לוח זמנים של 30 שבועות. גוררים את הזמן, והבניין נבנה: יסודות, שלד, רצפות וחזית, כל אלמנט בשבוע שלו. ככה מהנדסים מתכננים פרויקטים (מודל 4D), ואף אחד לא מראה את זה בדף הבית.</p></div>
+    <div><span class="label">למה זה חדש בתחום</span><ul><li>4D הוא כלי פנימי של מהנדסים. כאן הוא הגיבור של האתר.</li><li>הלקוח מבין בשנייה מה זה לוח זמנים של פרויקט פלדה.</li><li>מסובבים את המודל בגרירה ורואים מה עולה בכל שבוע.</li></ul></div>
+    <div><span class="label">מה זה דורש</span><ul><li>פיתוח: גבוה (תלת-ממד בדפדפן).</li><li>הכי חזק עם מודל אמיתי של פרויקט (קובץ IFC) מהמהנדסים של החברה. כאן: מגדל כללי.</li><li>לוח הזמנים כאן מומצא.</li></ul></div>
+  </div></section>
+  <div class="site lt">
+    <div class="snav"><div class="wrap"><b class="wm"><i>Z</i>ZAGURY METAL</b><nav><span>המפעל</span><span>שירותים</span><span>פרויקטים</span><span>צור קשר</span><span class="lang">HE · EN · RO</span></nav></div></div>
+    <div class="wrap l-hero">
+      <p class="l-eye">תלת-ממד + זמן = 4D</p>
+      <h1 class="l-h1">רואים את הבניין<br><em>לפני שהוא קיים.</em></h1>
+      <p class="l-sub">כל פרויקט מתוכנן כמודל 4D: לכל קורה יש את השבוע שבו היא עולה. גררו את ציר הזמן, וסובבו את המודל.</p>
+    </div>
+    <div class="wrap" style="padding-block:0 clamp(30px,5vw,64px)">
+      <div class="card">
+        <canvas class="c3" id="c4d" role="img" aria-label="מודל תלת-ממדי של מגדל פלדה בן עשר קומות שנבנה לפי ציר זמן של 30 שבועות"></canvas>
+        <div class="reads">
+          <div><small>שבוע</small><b id="w4">0 / 30</b></div>
+          <div><small>בעבודה עכשיו</small><b class="he" id="a4">יסודות</b></div>
+          <div><small>פלדה שהורכבה</small><b id="t4">0 t</b></div>
+        </div>
+        <div class="gantt" id="g4d"><i class="g-head"></i></div>
+        <div class="run"><button type="button" class="pill" id="b4">עצירה</button><input id="r4" type="range" min="0" max="1000" value="0" dir="ltr" aria-label="ציר הזמן של הפרויקט"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 08 ================= -->
+<main id="p-explode" role="tabpanel" aria-labelledby="tab-explode" hidden>
+  <section class="brief"><div class="wrap">
+    <div><h2>08 · פיצוץ</h2><p>חיבור קורה-עמוד בתלת-ממד, מוצג כמו מוצר יוקרה על רקע שחור. החיבור מתפרק לחלקים ומתחבר בחזרה: עמוד, קשיחים, אומים, פלטת קצה, ברגים, ריתוך וקורה, כל אחד עם השם והמידה שלו.</p></div>
+    <div><span class="label">למה זה חדש בתחום</span><ul><li>בתחום מציגים בניינים גמורים. כאן מציגים את ההנדסה עצמה, בגודל של מוצר.</li><li>המסר בלי מילים: אנחנו יודעים מה קורה בכל מילימטר.</li></ul></div>
+    <div><span class="label">מה זה דורש</span><ul><li>פיתוח: בינוני עד גבוה.</li><li>פרטי החיבור (עוביים, ברגים, ריתוך) כאן להמחשה, וצריכים אישור של מהנדס.</li><li>אפשר חיבור אחר לכל שירות או פרויקט.</li></ul></div>
+  </div></section>
+  <div class="site dk">
+    <div class="snav"><div class="wrap"><b class="wm"><i>Z</i>ZAGURY METAL</b><nav><span>המפעל</span><span>שירותים</span><span>פרויקטים</span><span>צור קשר</span><span class="lang">HE · EN · RO</span></nav></div></div>
+    <div class="wrap l-hero">
+      <p class="l-eye">ההנדסה מקרוב</p>
+      <h1 class="l-h1">כל בורג במקום.<br><em>עוד לפני שהגענו לאתר.</em></h1>
+      <p class="l-sub">חיבור קורה-עמוד, כמו שהוא יוצא מהמפעל. גררו כדי לסובב, והזיזו את המחוון כדי לפרק.</p>
+    </div>
+    <div class="ex"><canvas class="c3" id="cEx" role="img" aria-label="חיבור קורה לעמוד בתלת-ממד שמתפרק לחלקים: עמוד, קשיחים, אומים, פלטת קצה, ברגים, ריתוך וקורה"></canvas><div class="ex-lab" id="exLab" aria-hidden="true"></div></div>
+    <div class="wrap">
+      <ul class="ex-legend"><li>עמוד HEB 300</li><li>4 קשיחים, 15 מ״מ</li><li>8 אומים M20</li><li>פלטת קצה 20 מ״מ</li><li>8 ברגים M20, דרגה 8.8</li><li>ריתוך מילוי a=6</li><li>קורה IPE 400</li></ul>
+      <div class="ex-ctl"><button type="button" class="pill" id="bEx">עצירה</button><input id="rEx" type="range" min="0" max="1000" value="0" dir="ltr" aria-label="פירוק החיבור"></div>
+      <div class="ex-reads"><div><small>מצב</small><b class="he" id="eSt">מורכב</b></div><div><small>חלקים</small><b>24</b></div><div><small>ברגים</small><b>8 × M20</b></div></div>
+      <div class="cta" style="padding-bottom:clamp(30px,5vw,60px)"><span class="pill">בקשה להצעת מחיר</span><span class="pill o">הפרויקטים</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 09 ================= -->
+<main id="p-scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+  <section class="brief"><div class="wrap">
+    <div><h2>09 · סריקה</h2><p>ענן נקודות של אולם פלדה, כמו סריקת לייזר. מישור סריקה צהוב עובר לאורך האולם, ומאחוריו הרעש מתיישר למיקום המדויק והנקודות הופכות לשלד. מספר הסטייה יורד מול העיניים, ובסוף עולה המודל המלא.</p></div>
+    <div><span class="label">למה זה חדש בתחום</span><ul><li>האסתטיקה של סריקת לייזר וענן נקודות עוד לא שימשה כגיבור של אתר בנייה.</li><li>המסר הוא דיוק, והוא מוצג כמספר שמשתנה ולא כסיסמה.</li></ul></div>
+    <div><span class="label">מה זה דורש</span><ul><li>פיתוח: גבוה.</li><li>צריך לברר אם החברה באמת סורקת אתרים בלייזר. אם לא, זו מטאפורה, ואסור להציג אותה כשירות.</li><li>מספר הסטייה כאן מומצא.</li></ul></div>
+  </div></section>
+  <div class="site sc">
+    <canvas class="c3" id="cSc" role="img" aria-label="ענן נקודות של אולם פלדה שנסרק בלייזר והופך למודל מדויק"></canvas>
+    <div class="snav"><div class="wrap"><b class="wm"><i>Z</i>ZAGURY METAL</b><nav><span class="lang">HE · EN · RO</span></nav></div></div>
+    <div class="sc-copy"><div class="wrap">
+      <p class="l-eye">סריקה · תכנון · ייצור</p>
+      <h1 class="l-h1">מודדים את המציאות.<br><em>בונים במילימטר.</em></h1>
+      <p class="l-sub">מישור הסריקה עובר על האולם, והרעש הופך לשלד מדויק. גררו כדי לסובב.</p>
+    </div></div>
+    <div class="sc-hud"><div class="wrap">
+      <div><small>סטייה ממוצעת</small><b id="scDev">± 0 mm</b></div>
+      <div><small>נקודות</small><b id="scPts">0</b></div>
+      <div><small>מצב</small><b class="he" id="scSt">סורק</b></div>
+      <div class="run"><button type="button" class="pill" id="bSc">עצירה</button><input id="rSc" type="range" min="0" max="1000" value="0" dir="ltr" aria-label="התקדמות הסריקה"></div>
+    </div></div>
+  </div>
+</main>
+
 <footer class="foot"><div class="wrap">
-  <p>סקיצות להמחשה ולא עיצוב סופי. הצבעים, הלוגו, הצילומים, שמות הפרויקטים והמספרים מהאתר הקיים zagurymetal.ro. הטקסטים בעברית הם טיוטה. כיוונים 01 עד 03 בצבעי הלוגו, וכיוונים 04 עד 06 בלבן נקי. מידות הפרופילים (IPE, HEA, HEB) הן המידות התקניות. תוכנית המכונה, מספר החלק ומקדמי ההערכה בכיוונים 04 ו-05 מומצאים להמחשה. השלד בכיוון 01 הוא שלד כללי ולא של פרויקט מסוים, והשרטוט בכיוון 02 מופק אוטומטית מהצילום ואינו שרטוט הנדסי.</p>
-  <p>אפשר גם לשלב: למשל קו ה-CNC של 04 בדף הבית, העדשה של 02 בעמודי הפרויקטים, והמפרט של 05 כטופס הצעת המחיר.</p>
+  <p>סקיצות להמחשה ולא עיצוב סופי. הצבעים, הלוגו, הצילומים, שמות הפרויקטים והמספרים מהאתר הקיים zagurymetal.ro. הטקסטים בעברית הם טיוטה. כיוונים 01 עד 03 בצבעי הלוגו, וכיוונים 04 עד 06 בלבן נקי. מידות הפרופילים (IPE, HEA, HEB) הן המידות התקניות. תוכנית המכונה, מספר החלק ומקדמי ההערכה בכיוונים 04 ו-05 מומצאים להמחשה. כיוונים 07 עד 09 בתלת-ממד: המודלים כלליים, ולוח הזמנים, פרטי החיבור ומספר הסטייה מומצאים להמחשה. השלד בכיוון 01 הוא שלד כללי ולא של פרויקט מסוים, והשרטוט בכיוון 02 מופק אוטומטית מהצילום ואינו שרטוט הנדסי.</p>
+  <p>אפשר גם לשלב: למשל ה-4D של 07 בדף הבית, הפיצוץ של 08 בעמוד השירותים, והמפרט של 05 כטופס הצעת המחיר.</p>
 </div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -456,7 +592,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- tabs ---------- */
-const views = ['assembly','xray','hoist','cnc','spec','section'];
+const views = ['assembly','xray','hoist','cnc','spec','section','4d','explode','scan'];
 function show(v, push){
   if (!views.includes(v)) v = 'assembly';
   views.forEach(k => { $('#p-'+k).hidden = k !== v; $('#tab-'+k).setAttribute('aria-selected', k === v); });
@@ -467,6 +603,9 @@ function show(v, push){
   if (v === 'cnc') C.draw();
   if (v === 'spec') S.draw();
   if (v === 'section') R.draw();
+  if (v === '4d') V4.init();
+  if (v === 'explode') EX.init();
+  if (v === 'scan') SC.init();
   const tb = $('#tab-'+v); tb.scrollIntoView && tb.scrollIntoView({block:'nearest',inline:'center'});
 }
 $$('.tab').forEach(b => b.addEventListener('click', () => { show(b.dataset.v, true); scrollTo(0,0); }));
@@ -767,6 +906,279 @@ const R = (() => {
   }
   addEventListener('resize', draw);
   return { draw };
+})();
+
+/* ---------- three.js helpers (07-09) ---------- */
+const HAS3 = typeof THREE !== 'undefined';
+const LIVE = [];
+function stage3(cv, o){
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(o.bg);
+  const cam = new THREE.PerspectiveCamera(o.fov || 35, 1, .1, 800);
+  const s = { r, scene, cam, cv, yaw: o.yaw, pitch: o.pitch, base: o.dist, dist: o.dist, target: new THREE.Vector3(...o.target), auto: !RM, drag: null, w: 0, h: 0 };
+  cv.addEventListener('pointerdown', e => { s.drag = { x: e.clientX, y: e.clientY, yaw: s.yaw, pitch: s.pitch }; s.auto = false; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', e => {
+    if (!s.drag) return;
+    s.yaw = s.drag.yaw - (e.clientX - s.drag.x) * .008;
+    s.pitch = Math.max(.04, Math.min(1.25, s.drag.pitch + (e.clientY - s.drag.y) * .006));
+  });
+  const up = () => { s.drag = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  s.render = () => {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    if (w !== s.w || h !== s.h){
+      s.w = w; s.h = h; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      s.dist = s.base * Math.max(1, (o.fitA || 1.4) / cam.aspect);
+      if (o.onSize) o.onSize(s);
+    }
+    if (s.auto) s.yaw += .0016;
+    const cp = Math.cos(s.pitch);
+    cam.position.set(s.target.x + s.dist * cp * Math.sin(s.yaw), s.target.y + s.dist * Math.sin(s.pitch), s.target.z + s.dist * cp * Math.cos(s.yaw));
+    cam.lookAt(s.target); r.render(scene, cam);
+  };
+  return s;
+}
+let last3 = 0;
+function loop3(now){
+  const dt = Math.min(60, now - (last3 || now)); last3 = now;
+  LIVE.forEach(L => {
+    if (L.p.hidden) return;
+    const b = L.cv.getBoundingClientRect();
+    if (b.bottom > 0 && b.top < innerHeight) L.frame(dt);
+  });
+  requestAnimationFrame(loop3);
+}
+if (HAS3) requestAnimationFrame(loop3);
+function no3(cv){ const d = document.createElement('p'); d.className = 'no3'; d.textContent = 'התלת-ממד לא נטען בדפדפן הזה. נסו לרענן את הדף.'; cv.replaceWith(d); }
+const ease3 = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+/* ---------- 07 4D: tower built on a timeline ---------- */
+const V4 = (() => {
+  const cv = $('#c4d'), TOTAL = 30, gantt = $('#g4d');
+  const GANTT = [['יסודות', 0, 3, '#b9b6ad'], ['שלד פלדה', 3, 24, '#2b2d31'], ['רצפות', 6.5, 26.5, '#a6a6ad'], ['חזית', 14, 30, '#7fb2d6']];
+  GANTT.forEach(g => {
+    const row = document.createElement('div'); row.className = 'g-row';
+    row.innerHTML = '<span></span><div class="g-track"><i></i></div>';
+    row.firstChild.textContent = g[0];
+    const bar = row.querySelector('i'); bar.style.left = g[1] / TOTAL * 100 + '%'; bar.style.width = (g[2] - g[1]) / TOTAL * 100 + '%'; bar.style.background = g[3];
+    gantt.appendChild(row);
+  });
+  let s, M, t = RM ? TOTAL : 0, playing = !RM, hold = 0, mem = [], tonsAll = 0;
+  function build(){
+    s = stage3(cv, { bg: '#f5f5f7', fov: 32, yaw: .75, pitch: .3, dist: 84, target: [0, 15, 0], fitA: .95 });
+    const sc = s.scene;
+    sc.add(new THREE.HemisphereLight(0xffffff, 0xcfcfd4, .95));
+    const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(40, 60, 25); sc.add(dl);
+    sc.add(new THREE.GridHelper(90, 45, 0xc7c7cc, 0xe1e1e6));
+    M = {
+      pad: new THREE.MeshStandardMaterial({ color: 0xb9b6ad, roughness: .9 }),
+      steel: new THREE.MeshStandardMaterial({ color: 0x2b2d31, roughness: .5, metalness: .3 }),
+      slab: new THREE.MeshStandardMaterial({ color: 0xd2d2d7, roughness: .9 }),
+      glass: new THREE.MeshStandardMaterial({ color: 0x8fbfe0, roughness: .15, metalness: .1, transparent: true, opacity: .36, side: THREE.DoubleSide, depthWrite: false }),
+      hot: new THREE.MeshStandardMaterial({ color: 0xff5a1f, emissive: 0xff5a1f, emissiveIntensity: .35, roughness: .5 })
+    };
+    const NX = 5, NZ = 3, B = 6, FH = 3.6, NF = 10, ox = -NX * B / 2, oz = -NZ * B / 2, ghost = [];
+    const G = {
+      col: new THREE.BoxGeometry(.42, FH, .42), bx: new THREE.BoxGeometry(B, .42, .2), bz: new THREE.BoxGeometry(.2, .42, B),
+      slab: new THREE.BoxGeometry(B - .1, .14, B - .1), pad: new THREE.BoxGeometry(1.8, .7, 1.8), gl: new THREE.PlaneGeometry(B - .15, FH - .35)
+    };
+    const add = (g, mat, x, y, z, w0, kg, ry, drop) => {
+      const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); if (ry) m.rotation.y = ry; m.visible = false; sc.add(m);
+      mem.push({ m, mat, y, w0, kg, drop }); tonsAll += kg;
+    };
+    let n = 0;
+    for (let i = 0; i <= NX; i++) for (let k = 0; k <= NZ; k++) add(G.pad, M.pad, ox + i * B, 0, oz + k * B, n++ / 24 * 2.4, 0, 0, 0);
+    for (let f = 0; f < NF; f++){
+      const y0 = f * FH, y1 = (f + 1) * FH;
+      for (let i = 0; i <= NX; i++) for (let k = 0; k <= NZ; k++){
+        add(G.col, M.steel, ox + i * B, y0 + FH / 2, oz + k * B, 3 + f * 2 + i / NX * .9, 3.6 * 117, 0, 6);
+        ghost.push(ox + i * B, y0, oz + k * B, ox + i * B, y1, oz + k * B);
+      }
+      for (let i = 0; i < NX; i++) for (let k = 0; k <= NZ; k++){
+        add(G.bx, M.steel, ox + i * B + B / 2, y1 - .21, oz + k * B, 4 + f * 2 + i / NX * .9, 6 * 66, 0, 6);
+        ghost.push(ox + i * B, y1, oz + k * B, ox + (i + 1) * B, y1, oz + k * B);
+      }
+      for (let i = 0; i <= NX; i++) for (let k = 0; k < NZ; k++){
+        add(G.bz, M.steel, ox + i * B, y1 - .21, oz + k * B + B / 2, 4 + f * 2 + i / NX * .9, 6 * 66, 0, 6);
+        ghost.push(ox + i * B, y1, oz + k * B, ox + i * B, y1, oz + (k + 1) * B);
+      }
+      for (let i = 0; i < NX; i++) for (let k = 0; k < NZ; k++) add(G.slab, M.slab, ox + i * B + B / 2, y1 + .07, oz + k * B + B / 2, 6.5 + f * 2 + i / NX * 1.2, 0, 0, 4);
+      for (const sd of [-1, 1]){
+        for (let i = 0; i < NX; i++) add(G.gl, M.glass, ox + i * B + B / 2, y0 + FH / 2, sd * (NZ * B / 2 + .25), 14 + f * 1.5 + i / NX * 1.1, 0, 0, 0);
+        for (let k = 0; k < NZ; k++) add(G.gl, M.glass, sd * (NX * B / 2 + .25), y0 + FH / 2, oz + k * B + B / 2, 14 + f * 1.5 + k / NZ * 1.1, 0, Math.PI / 2, 0);
+      }
+    }
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(ghost, 3));
+    sc.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: 0x1d1d1f, transparent: true, opacity: .14 })));
+  }
+  function update(){
+    let tons = 0;
+    for (const o of mem){
+      if (t < o.w0){ o.m.visible = false; continue; }
+      o.m.visible = true;
+      const k = Math.min(1, (t - o.w0) / .8);
+      if (k < 1){ o.m.material = o.mat === M.glass ? M.glass : M.hot; o.m.position.y = o.y + (1 - k) * (1 - k) * o.drop; }
+      else { o.m.material = o.mat; o.m.position.y = o.y; tons += o.kg; }
+    }
+    $('#w4').textContent = Math.min(TOTAL, Math.ceil(t)) + ' / ' + TOTAL;
+    const act = GANTT.filter(g => t >= g[1] && t < g[2]).map(g => g[0]);
+    $('#a4').textContent = t >= TOTAL ? 'מסירה' : act.join(' · ') || 'יסודות';
+    $('#t4').textContent = Math.round(tons / 1000) + ' / ' + Math.round(tonsAll / 1000) + ' t';
+    gantt.style.setProperty('--t', Math.min(1, t / TOTAL));
+    $('#r4').value = Math.round(t / TOTAL * 1000);
+  }
+  function frame(dt){
+    if (playing){
+      if (t >= TOTAL){ hold += dt; if (hold > 2500){ hold = 0; t = 0; } }
+      else t = Math.min(TOTAL, t + dt / 1000 * 1.5);
+    }
+    update(); s.render();
+  }
+  function setPlay(v){ playing = v; $('#b4').textContent = v ? 'עצירה' : 'הפעלה'; if (v && t >= TOTAL) t = 0; }
+  $('#b4').addEventListener('click', () => setPlay(!playing));
+  $('#r4').addEventListener('input', e => { setPlay(false); t = e.target.value / 1000 * TOTAL; });
+  function init(){
+    if (!HAS3){ if ($('#c4d')) no3(cv); return; }
+    if (!s){ build(); LIVE.push({ p: $('#p-4d'), cv, frame }); }
+  }
+  return { init };
+})();
+
+/* ---------- 08 exploded beam-to-column joint ---------- */
+const EX = (() => {
+  const cv = $('#cEx'), lab = $('#exLab');
+  let s, parts = [], e = RM ? 1 : 0, phase = 0, clock = 0, playing = !RM;
+  function build(){
+    s = stage3(cv, { bg: '#0b0b0c', fov: 28, yaw: -.38, pitch: .22, dist: 60, target: [5, 0, 0], fitA: 1.9 });
+    const sc = s.scene;
+    sc.add(new THREE.AmbientLight(0xffffff, .38));
+    const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(10, 14, 12); sc.add(key);
+    const rim = new THREE.DirectionalLight(0x9fb4ff, .55); rim.position.set(-12, 4, -10); sc.add(rim);
+    const warm = new THREE.DirectionalLight(0xfad405, .25); warm.position.set(0, -10, 6); sc.add(warm);
+    const mSteel = new THREE.MeshStandardMaterial({ color: 0x9ba1a9, metalness: .5, roughness: .38 });
+    const mPlate = new THREE.MeshStandardMaterial({ color: 0xc3c7cd, metalness: .45, roughness: .32 });
+    const mBolt = new THREE.MeshStandardMaterial({ color: 0x4a4d53, metalness: .75, roughness: .28 });
+    const mWeld = new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff4a00, emissiveIntensity: .8, roughness: .6 });
+    const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); return o; };
+    const cyl = (r, l, seg, m, x, y, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg), m); o.rotation.z = Math.PI / 2; o.position.set(x, y, z); return o; };
+    const part = (objs, v, d, label, a, below) => {
+      const g = new THREE.Group(); objs.forEach(o => g.add(o)); sc.add(g);
+      let el = null; if (label){ el = document.createElement('span'); el.textContent = label; lab.appendChild(el); }
+      parts.push({ g, v: new THREE.Vector3(...v), d, el, a: new THREE.Vector3(...a), below });
+    };
+    const CL = 14;
+    part([box(.19, CL, 3, mSteel, -1.405, 0, 0), box(.19, CL, 3, mSteel, 1.405, 0, 0), box(2.62, CL, .11, mSteel, 0, 0, 0)], [-7, 0, 0], .75, 'עמוד HEB 300', [-1.4, 5, 1.5]);
+    part([box(2.62, .15, 1.445, mPlate, 0, 1.93, .778), box(2.62, .15, 1.445, mPlate, 0, -1.93, .778)], [-7, 0, 4.5], .6, '4 קשיחים, 15 מ״מ', [0, -1.93, 1.4], 1);
+    part([box(2.62, .15, 1.445, mPlate, 0, 1.93, -.778), box(2.62, .15, 1.445, mPlate, 0, -1.93, -.778)], [-7, 0, -4.5], .6, null, [0, 0, 0]);
+    const BP = []; for (const y of [1.7, .9, -.9, -1.7]) for (const z of [-.6, .6]) BP.push([y, z]);
+    part(BP.map(([y, z]) => cyl(.17, .16, 6, mBolt, 1.23, y, z)), [-3.2, 0, 0], .45, '8 אומים M20', [1.23, -1.7, .6], 1);
+    part([box(.2, 5, 2.2, mPlate, 1.6, 0, 0)], [3.5, 0, 0], .3, 'פלטת קצה 20 מ״מ', [1.6, 2.5, 1.1]);
+    part(BP.flatMap(([y, z]) => [cyl(.1, .9, 16, mBolt, 1.45, y, z), cyl(.17, .13, 6, mBolt, 1.765, y, z)]), [7, 0, 0], .2, '8 ברגים M20, דרגה 8.8', [1.8, -1.7, .6], 1);
+    part([box(.09, .09, 1.8, mWeld, 1.745, 2.045, 0), box(.09, .09, 1.8, mWeld, 1.745, -2.045, 0), box(.09, .09, 1.8, mWeld, 1.745, 1.82, 0), box(.09, .09, 1.8, mWeld, 1.745, -1.82, 0), box(.09, 3.6, .09, mWeld, 1.745, 0, .09), box(.09, 3.6, .09, mWeld, 1.745, 0, -.09)], [10, 0, 0], .1, 'ריתוך מילוי a=6', [1.75, 2.05, .9]);
+    part([box(14.21, .135, 1.8, mSteel, 8.895, 1.9325, 0), box(14.21, .135, 1.8, mSteel, 8.895, -1.9325, 0), box(14.21, 3.73, .086, mSteel, 8.895, 0, 0)], [13, 0, 0], 0, 'קורה IPE 400', [9, 2, .9]);
+  }
+  const pe = p => ease3(Math.max(0, Math.min(1, (e - p.d * .35) / .65)));
+  function frame(dt){
+    if (playing){
+      clock += dt; const D = [3200, 2600, 3200, 1600];
+      if (clock > D[phase]){ clock = 0; phase = (phase + 1) % 4; }
+      const k = clock / D[phase]; e = phase === 0 ? k : phase === 1 ? 1 : phase === 2 ? 1 - k : 0;
+    }
+    parts.forEach(p => p.g.position.copy(p.v).multiplyScalar(pe(p)));
+    s.target.x = 5 + 4 * ease3(e);
+    s.render();
+    const op = Math.max(0, Math.min(1, (e - .55) / .3));
+    parts.forEach(p => {
+      if (!p.el) return;
+      const v = p.a.clone().addScaledVector(p.v, pe(p)).project(s.cam);
+      p.el.style.transform = `translate(${(v.x + 1) / 2 * s.w}px,${(1 - v.y) / 2 * s.h}px) translate(-50%,${p.below ? '60%' : '-150%'})`;
+      p.el.style.opacity = op;
+    });
+    $('#eSt').textContent = e > .5 ? 'מפורק' : 'מורכב';
+    $('#rEx').value = Math.round(e * 1000);
+  }
+  function setPlay(v){ playing = v; $('#bEx').textContent = v ? 'עצירה' : 'הפעלה'; if (v){ phase = e > .5 ? 2 : 0; clock = phase === 2 ? (1 - e) * 3200 : e * 3200; } }
+  $('#bEx').addEventListener('click', () => setPlay(!playing));
+  $('#rEx').addEventListener('input', ev => { setPlay(false); e = ev.target.value / 1000; });
+  function init(){
+    if (!HAS3){ if ($('#cEx')) no3(cv); return; }
+    if (!s){ build(); LIVE.push({ p: $('#p-explode'), cv, frame }); }
+  }
+  return { init };
+})();
+
+/* ---------- 09 point cloud scan of a steel hall ---------- */
+const SC = (() => {
+  const cv = $('#cSc');
+  let s, geo, Tp, Nz, Pos, Col, nM, nAll, solid, solidG, plane, edge, p = RM ? 1 : 0, playing = !RM, hold = 0;
+  function build(){
+    s = stage3(cv, { bg: '#050506', fov: 38, yaw: .85, pitch: .3, dist: 60, target: [0, 6, 0], fitA: 1.6, onSize: st => { st.target.y = st.cam.aspect < 1 ? 12 : 9; } });
+    const segs = [], L = 24, S = 12, H = 7, R = 9.4;
+    for (let x = -L; x <= L; x += 6) segs.push([x, 0, -S, x, H, -S], [x, 0, S, x, H, S], [x, H, -S, x, R, 0], [x, H, S, x, R, 0]);
+    [0, .34, .67, 1].forEach(f => [-1, 1].forEach(sd => { if (f === 1 && sd === 1) return; const y = H + (R - H) * f, z = sd * S * (1 - f); segs.push([-L, y, z, L, y, z]); }));
+    [-1, 1].forEach(sd => segs.push([-L, 3.5, sd * S, L, 3.5, sd * S]));
+    [[-L, -L + 6], [L - 6, L]].forEach(([a, b]) => [-1, 1].forEach(sd => segs.push([a, 0, sd * S, b, H, sd * S], [a, H, sd * S, b, 0, sd * S])));
+    const T = [], N = [];
+    segs.forEach(g => {
+      const len = Math.hypot(g[3] - g[0], g[4] - g[1], g[5] - g[2]), n = Math.ceil(len * 13);
+      for (let i = 0; i < n; i++){
+        const u = Math.random();
+        T.push(g[0] + (g[3] - g[0]) * u + (Math.random() - .5) * .22, g[1] + (g[4] - g[1]) * u + (Math.random() - .5) * .22, g[2] + (g[5] - g[2]) * u + (Math.random() - .5) * .22);
+        const c = Math.random() * 2 - 1, a = Math.random() * 6.283, m = .4 + Math.random() * 1.8, q = Math.sqrt(1 - c * c);
+        N.push(q * Math.cos(a) * m, c * m, q * Math.sin(a) * m);
+      }
+    });
+    nM = T.length / 3;
+    for (let i = 0; i < 6000; i++){ T.push((Math.random() - .5) * 68, (Math.random() - .5) * .04, (Math.random() - .5) * 42); N.push(0, 0, 0); }
+    nAll = T.length / 3; Tp = new Float32Array(T); Nz = new Float32Array(N); Pos = new Float32Array(T.length); Col = new Float32Array(T.length);
+    geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(Pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(Col, 3));
+    s.scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: .13, vertexColors: true, sizeAttenuation: true })));
+    solid = new THREE.MeshBasicMaterial({ color: 0xfad405, transparent: true, opacity: 0, depthWrite: false });
+    solidG = new THREE.Group(); s.scene.add(solidG);
+    segs.forEach(g => {
+      const a = new THREE.Vector3(g[0], g[1], g[2]), b = new THREE.Vector3(g[3], g[4], g[5]);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(.2, .2, a.distanceTo(b)), solid);
+      m.position.copy(a).add(b).multiplyScalar(.5); m.lookAt(b); solidG.add(m);
+    });
+    plane = new THREE.Mesh(new THREE.PlaneGeometry(30, 12.5), new THREE.MeshBasicMaterial({ color: 0xfad405, transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false }));
+    edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(30, 12.5)), new THREE.LineBasicMaterial({ color: 0xfad405 }));
+    [plane, edge].forEach(o => { o.rotation.y = Math.PI / 2; o.position.y = 6; s.scene.add(o); });
+  }
+  function update(){
+    const px = -30 + Math.min(1, p / .8) * 60; let dev = 0;
+    for (let i = 0; i < nAll; i++){
+      const j = i * 3;
+      let k = Math.max(0, Math.min(1, (px - Tp[j]) / 5)); k = k * k * (3 - 2 * k);
+      const r = 1 - k;
+      Pos[j] = Tp[j] + Nz[j] * r; Pos[j + 1] = Tp[j + 1] + Nz[j + 1] * r; Pos[j + 2] = Tp[j + 2] + Nz[j + 2] * r;
+      if (i < nM){ dev += Math.hypot(Nz[j], Nz[j + 1], Nz[j + 2]) * r; Col[j] = .5 + .48 * k; Col[j + 1] = .52 + .31 * k; Col[j + 2] = .56 - .54 * k; }
+      else { const g = .16 + .14 * k; Col[j] = g; Col[j + 1] = g; Col[j + 2] = g + .02; }
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+    plane.visible = edge.visible = p < .8 && px > -29 && px < 29; plane.position.x = edge.position.x = px;
+    solid.opacity = Math.max(0, Math.min(.85, (p - .8) / .15 * .85)); solidG.visible = solid.opacity > 0;
+    $('#scDev').textContent = '± ' + Math.max(1, Math.round(dev / nM * 1000)).toLocaleString('en-US') + ' mm';
+    $('#scPts').textContent = Math.round(Math.min(1, p / .8) * nAll).toLocaleString('en-US');
+    $('#scSt').textContent = p < .8 ? 'סורק' : 'מודל';
+    $('#rSc').value = Math.round(p * 1000);
+  }
+  function frame(dt){
+    if (playing){
+      if (p >= 1){ hold += dt; if (hold > 3000){ hold = 0; p = 0; } }
+      else p = Math.min(1, p + dt / 14000);
+    }
+    update(); s.render();
+  }
+  function setPlay(v){ playing = v; $('#bSc').textContent = v ? 'עצירה' : 'הפעלה'; if (v && p >= 1) p = 0; }
+  $('#bSc').addEventListener('click', () => setPlay(!playing));
+  $('#rSc').addEventListener('input', ev => { setPlay(false); p = ev.target.value / 1000; });
+  function init(){
+    if (!HAS3){ if ($('#cSc')) no3(cv); return; }
+    if (!s){ build(); LIVE.push({ p: $('#p-scan'), cv, frame }); }
+  }
+  return { init };
 })();
 
 show(location.hash.slice(1));

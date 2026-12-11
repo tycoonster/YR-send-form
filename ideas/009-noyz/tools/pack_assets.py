@@ -1,6 +1,9 @@
 """Pack the demo layers into one JSON blob of data URIs.
 
-Usage: python3 -I pack_assets.py <assets-dir> <photo-dir> <out.json>
+Usage: python3 -I pack_assets.py <assets-dir> <photo-dir> <out.json> [hair.json]
+
+hair.json is the one line visitors trace in direction 10: a list of [x, y] photo points
+along the long hair line of the 'mom' piece (see hair_line.py).
 """
 import base64
 import io
@@ -21,13 +24,15 @@ def uri(path, mime):
     return uri_bytes(open(path, 'rb').read(), mime)
 
 
-names = ['mom', 'vase', 'rose', 'botanical', 'profile', 'lotus']
+names = ['mom', 'vase', 'rose', 'botanical', 'turtle', 'phoenix']
 A = {'img': {}, 'map': {}, 'meta': {}}
 for n in names:
     A['map'][n] = uri(f'{AS}/{n}_map.png', 'image/png')
     m = json.load(open(f'{AS}/{n}.json'))
-    for k in ('brk', 'step', 'name'):
+    for k in ('brk', 'step', 'name', 'strokes', 'length'):
         m.pop(k, None)
+    if not m.get('pts'):
+        m.pop('pts', None)      # shaded pieces without a traced needle path
     A['meta'][n] = m
     p = f'{AS}/{n}_clean.jpg'
     if os.path.exists(p):
@@ -50,6 +55,9 @@ buf = io.BytesIO()
 ph.save(buf, 'JPEG', quality=70, optimize=True)
 A['noy'] = uri_bytes(buf.getvalue(), 'image/jpeg')
 print('photo', len(buf.getvalue()) // 1024, 'KB')
+
+if len(sys.argv) > 4:
+    A['hair'] = json.load(open(sys.argv[4]))
 
 s = json.dumps(A, separators=(',', ':'))
 open(OUT, 'w').write(s)

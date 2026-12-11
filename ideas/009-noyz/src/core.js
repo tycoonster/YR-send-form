@@ -29,7 +29,8 @@ function rr(x, a, b, w, h, r) {
 }
 
 /* A piece = one real tattoo, decoded from its map image:
-   R,G = when each pixel is tattooed (16 bit), B = how much ink it holds. */
+   R,G = when each pixel is tattooed (16 bit), B = how much ink it holds.
+   Pieces without a traced needle path (meta.parts) keep the part number in R instead: part k is R = k * 80. */
 const pieceCache = {};
 function getPiece(name) { return pieceCache[name] || (pieceCache[name] = buildPiece(name)); }
 async function buildPiece(name) {
@@ -107,21 +108,9 @@ function inkCanvas(P, rgb = INK) {
   x.putImageData(b, 0, 0);
   return (P.ic[key] = c);
 }
-function tint(src, color) {
-  const o = mk(src.width, src.height), x = o.getContext('2d');
-  x.drawImage(src, 0, 0);
-  x.globalCompositeOperation = 'source-in';
-  x.fillStyle = color; x.fillRect(0, 0, o.width, o.height);
-  return o;
-}
 function contain(x, img, W, H, pad) {
   const s = Math.min((W - 2 * pad) / img.width, (H - 2 * pad) / img.height);
   x.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
-}
-function cover(x, img, W, H) {
-  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-  const s = Math.max(W / iw, H / ih);
-  x.drawImage(img, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
 }
 async function thumbInto(cv, name, pad = 8) {
   const P = await getPiece(name);
@@ -130,35 +119,57 @@ async function thumbInto(cv, name, pad = 8) {
   contain(x, inkCanvas(P), cv.width, cv.height, pad);
 }
 
-/* The limb in each photo, as left and right edges (y, x), so a flat drawing can follow its curve. */
-const LIMBS = {
-  vase: { L: [[10, 236], [330, 232], [630, 248]], R: [[10, 388], [240, 396], [320, 402], [400, 414], [480, 432], [630, 476]] },
-  mom: { L: [[196, 212], [400, 222], [625, 235]], R: [[98, 400], [300, 428], [470, 462], [625, 530]] },
-};
-function edgeAt(poly, y) {
-  if (y <= poly[0][0]) return poly[0][1];
-  for (let i = 1; i < poly.length; i++) {
-    if (y <= poly[i][0]) {
-      const a = poly[i - 1], b = poly[i];
-      return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]);
-    }
-  }
-  return poly[poly.length - 1][1];
+/* The finished tattoo as it was photographed: clean skin with the ink layer back on it. */
+const photoCache = {};
+function photoOf(name) {
+  return photoCache[name] || (photoCache[name] = Promise.all([getPiece(name), loadImg(A.img[name])]).then(([P, im]) => {
+    const c = mk(640, 640), x = c.getContext('2d'), m = P.m;
+    x.drawImage(im, 0, 0, 640, 640);
+    x.drawImage(inkCanvas(P, m.ink), m.x, m.y, m.w, m.h);
+    return c;
+  }));
 }
-/* Draw flat layer F onto `out` as if it were wrapped around a cylinder between xl and xr. */
-function wrapDraw(out, F, xl, xr, cx) {
-  const R = (xr - xl) / 2, xc = (xl + xr) / 2, H = F.height, step = 2;
-  const s0 = R * Math.asin(clamp((cx - xc) / R, -0.97, 0.97));
-  for (let x = Math.ceil(xl); x < xr; x += step) {
-    const u = clamp((x + step / 2 - xc) / R, -0.985, 0.985);
-    const ds = step / Math.sqrt(1 - u * u);
-    const sx = cx + (R * Math.asin(u) - s0) - ds / 2;
-    if (sx < 0 || sx + ds > F.width) continue;
-    const au = Math.abs(u);
-    out.globalAlpha = au > 0.895 ? clamp((0.985 - au) / 0.09, 0, 1) : 1;
-    out.drawImage(F, sx, 0, ds, H, x, 0, step, H);
+/* The part of the photo to show, as [x, y, w, h], so the piece sits in a w:h frame with air around it. */
+function viewOf(m, W, H) {
+  const vh = Math.min(640, Math.max(m.h * 1.7, m.w * 1.7 * H / W)), vw = vh * W / H;
+  return [clamp(m.x + m.w / 2 - vw / 2, 0, 640 - vw), clamp(m.y + m.h / 2 - vh / 2, 0, 640 - vh), vw, vh];
+}
+/* Pointer position in canvas pixels. */
+function localXY(cv, e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height];
+}
+
+/* The tattoo machine, drawn from its needle tip. t > 0 means it is running. */
+function drawMachine(ctx, x, y, t, k = 1) {
+  const on = t > 0;
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(k, k); ctx.rotate(0.6);
+  ctx.translate(0, on ? Math.sin(t * 0.9) * 1.3 : -16);
+  ctx.globalAlpha = on ? 1 : 0.8;
+  ctx.strokeStyle = '#1b1a1f'; ctx.lineCap = 'round'; ctx.lineWidth = 1.7;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -22); ctx.stroke();
+  ctx.fillStyle = 'rgba(24,22,28,.5)';
+  ctx.beginPath(); ctx.moveTo(-3.5, -15); ctx.lineTo(3.5, -15); ctx.lineTo(10, -74); ctx.lineTo(-10, -74); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#16141a';
+  rr(ctx, -20, -250, 40, 178, 13); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-20, -88 - i * 17); ctx.lineTo(20, -100 - i * 17); ctx.stroke(); }
+  ctx.restore();
+}
+
+/* WebGL: compile and link one program. Throws with the driver's message. */
+function glProg(gl, vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || 'shader did not compile');
+    gl.attachShader(p, sh);
   }
-  out.globalAlpha = 1;
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'program did not link');
+  return p;
 }
 
 /* Run something only while its section is on screen. */
@@ -176,17 +187,6 @@ function chipGroup(box, onPick) {
   }));
   return (v) => bs.forEach((o) => o.setAttribute('aria-pressed', o.dataset.v === v ? 'true' : 'false'));
 }
-function readFile(input, kind) {
-  return new Promise((res, rej) => {
-    const f = input.files && input.files[0];
-    if (!f) return rej(new Error('no file'));
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = () => rej(new Error('read failed'));
-    if (kind === 'buffer') r.readAsArrayBuffer(f); else r.readAsDataURL(f);
-  });
-}
-
 /* sticky index: mark the direction on screen */
 (function () {
   const links = $$('.idx a');

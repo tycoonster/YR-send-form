@@ -50,6 +50,30 @@ PIECES = {
         limb=[(240, 40), (465, 40), (474, 300), (476, 420), (462, 590), (330, 600), (250, 520), (236, 300)],
         roi=[(246, 50), (460, 50), (468, 300), (470, 392), (463, 402), (444, 586), (334, 594), (256, 514), (242, 300)],
         erase=[], seed=(360, 60), clean=False),
+    # Large shaded pieces. They are not traced (no needle order); instead each pixel is
+    # labelled with the part it belongs to, so the parts can move on their own.
+    'turtle': dict(
+        file='2021_06_8.jpg', mode='shade', up=1, wide=True, trace=False,
+        limb=[(180, 2), (560, 2), (592, 120), (588, 220), (572, 300), (548, 364), (534, 392), (517, 416), (505, 438), (491, 482),
+              (482, 527), (475, 573), (468, 612), (466, 638),
+              (40, 638), (55, 520), (62, 440), (66, 390), (73, 340), (80, 275), (91, 215), (109, 170), (132, 115), (161, 62), (178, 24)],
+        roi=[(180, 22), (420, 28), (440, 75), (505, 76), (535, 100), (553, 138), (571, 168), (573, 200), (571, 232), (566, 262),
+             (564, 300), (563, 322), (555, 345), (546, 366), (529, 391), (515, 415), (503, 437), (489, 482), (480, 527), (473, 573),
+             (466, 604), (330, 562), (300, 545), (200, 522), (120, 522), (64, 500),
+             (62, 440), (68, 390), (75, 340), (82, 275), (93, 215), (111, 170), (134, 115), (163, 62)],
+        erase=[], seed=(380, 300), clean=True,
+        # manta ray, turtle, seahorse (with its curled tail tip)
+        parts=[[(150, 250)], [(380, 300), (246, 60), (240, 120), (236, 200)], [(510, 230), (505, 392)]],
+        # where two animals touch, a cut keeps them apart
+        cuts=[[(243, 30), (233, 58), (229, 90), (226, 130), (224, 180), (224, 236), (219, 275), (216, 294), (219, 320)],
+              [(493, 341), (488, 357), (486, 366), (484.5, 374), (483, 382), (481.5, 391), (476, 403), (470, 414)]]),
+    'phoenix': dict(
+        file='2021_06_194784627_921795651724447_2203350201946026052_n.jpg', mode='shade', up=1, wide=True, trace=False,
+        limb=[(0, 0), (300, 0), (378, 40), (448, 85), (488, 130), (502, 180), (508, 240), (470, 285), (425, 360), (398, 400),
+              (388, 450), (368, 540), (372, 600), (380, 638), (0, 638)],
+        roi=[(262, 18), (340, 18), (350, 58), (418, 60), (428, 118), (414, 214), (402, 300), (394, 368), (388, 442), (362, 472),
+             (348, 538), (302, 538), (262, 482), (212, 432), (178, 418), (180, 384), (198, 326), (224, 276), (238, 232), (226, 150), (232, 92)],
+        erase=[], seed=(330, 250), clean=True, parts=[[(330, 250)]]),
 }
 
 
@@ -199,6 +223,92 @@ def spread(T, allow, iters):
     return T
 
 
+def skin_lum(L, w, sigs=(13, 26, 52, 104)):
+    """Skin brightness under the ink: a blur of skin-only pixels. Where a large tattoo leaves no skin
+    nearby, fall back to wider and wider blurs."""
+    S = np.zeros_like(L)
+    done = np.zeros(L.shape, bool)
+    for s in sigs:
+        den = gauss(w, s)
+        f = gauss(L * w, s) / np.maximum(den, 1e-4)
+        take = ~done & (den > 0.2)
+        S[take] = f[take]
+        done |= take
+    if not done.all():
+        s = sigs[-1] * 2
+        f = gauss(L * w, s) / np.maximum(gauss(w, s), 1e-4)
+        S[~done] = f[~done]
+    return S
+
+
+def label_parts(a, parts, cuts, off):
+    """Label every pixel with the part (1..n) it belongs to: flood each part from its seeds through
+    connected ink, then give every other pixel the label of the nearest part. A cut is a line the
+    flood may not cross, for places where two parts touch."""
+    x0, y0 = off
+    ink = a > 0.12
+    if cuts:
+        im = Image.new('L', (a.shape[1], a.shape[0]), 0)
+        for c in cuts:
+            ImageDraw.Draw(im).line([(x - x0, y - y0) for x, y in c], fill=255, width=3)
+        ink &= ~(np.asarray(im) > 0)
+    lab = np.zeros(a.shape, np.uint8)
+    ys, xs = np.nonzero(ink)
+    for k, seeds in enumerate(parts, 1):
+        for sx, sy in seeds:
+            j = int(np.argmin((xs - (sx - x0)) ** 2 + (ys - (sy - y0)) ** 2))
+            lab[ys[j], xs[j]] = k
+    for _ in range(4000):                       # flood through connected ink
+        P = np.pad(lab, 1)
+        nb = np.maximum.reduce([P[:-2, 1:-1], P[2:, 1:-1], P[1:-1, :-2], P[1:-1, 2:], P[:-2, :-2], P[:-2, 2:], P[2:, :-2], P[2:, 2:]])
+        new = np.where((lab == 0) & ink, nb, lab)
+        if (new == lab).all():
+            break
+        lab = new
+    for _ in range(4000):                       # everything else: nearest part
+        if lab.all():
+            break
+        P = np.pad(lab, 1)
+        nb = np.maximum.reduce([P[:-2, 1:-1], P[2:, 1:-1], P[1:-1, :-2], P[1:-1, 2:]])
+        lab = np.where(lab == 0, nb, lab)
+    return lab
+
+
+def inpaint(rgb, limb, mask):
+    """The photo with the masked pixels replaced by skin: colour from the clean skin around,
+    grain borrowed from clean skin nearby."""
+    H, W = mask.shape
+    soft = np.clip(gauss(mask.astype(np.float64), 1.0) * 1.6, 0, 1)
+    clean_w = (limb & ~dilate(mask, 2)).astype(np.float64)
+    out = rgb.copy()
+    rng = np.random.default_rng(7)
+    for ch in range(3):
+        C = rgb[:, :, ch]
+        fill = np.zeros((H, W))
+        done = np.zeros((H, W), bool)
+        for s in (5, 9, 16, 30, 55):
+            den = gauss(clean_w, s)
+            f = gauss(C * clean_w, s) / np.maximum(den, 1e-4)
+            take = ~done & (den > 0.22)
+            fill[take] = f[take]
+            done |= take
+        fill[~done] = gauss(C * clean_w, 90)[~done] / np.maximum(gauss(clean_w, 90)[~done], 1e-4)
+        fill = np.where(mask, gauss(fill, 2.0), fill)
+        # put skin grain back, borrowed from clean skin nearby
+        res = C - gauss(C, 1.6)
+        grain = np.zeros((H, W))
+        got = np.zeros((H, W), bool)
+        for dy, dx in ((0, 22), (0, -22), (26, 0), (-26, 0), (40, 40), (-40, 40), (0, 70), (0, -70), (80, 0), (-80, 0), (0, 130), (0, -130), (140, 0), (-140, 0)):
+            srcok = np.roll(clean_w > 0, (dy, dx), (0, 1))
+            r2 = np.roll(res, (dy, dx), (0, 1))
+            take = mask & ~got & srcok
+            grain[take] = r2[take]
+            got |= take
+        grain[mask & ~got] = rng.normal(0, res[clean_w > 0].std(), int((mask & ~got).sum()))
+        out[:, :, ch] = C * (1 - soft) + (fill + grain) * soft
+    return out
+
+
 def process(name, cfg):
     im = Image.open(os.path.join(SRC, cfg['file'])).convert('RGB')
     rgb = np.asarray(im).astype(np.float64)
@@ -213,23 +323,45 @@ def process(name, cfg):
 
     # skin luminance without the ink: blur only pixels that look like skin, twice
     sig = 13
-    w = limb.astype(np.float64)
-    S = gauss(L * w, sig) / np.maximum(gauss(w, sig), 1e-3)
-    for thr in (9, 7):
-        w = (limb & (L > S - thr)).astype(np.float64)
+    if cfg.get('wide'):
+        # a big dark piece: start from pixels about as bright as the skin outside it
+        base = np.median(L[limb & ~roi])
+        w = (limb & (L > base - 26)).astype(np.float64)
+        S = skin_lum(L, w)
+        for thr in (12, 9):
+            w = (limb & (L > S - thr)).astype(np.float64)
+            S = skin_lum(L, w)
+    else:
+        w = limb.astype(np.float64)
         S = gauss(L * w, sig) / np.maximum(gauss(w, sig), 1e-3)
+        for thr in (9, 7):
+            w = (limb & (L > S - thr)).astype(np.float64)
+            S = gauss(L * w, sig) / np.maximum(gauss(w, sig), 1e-3)
     d = (S - L) * (roi | er)
     noise = np.percentile((S - L)[limb & ~dilate((S - L) > 9, 3)], 97)
     lo = max(4.0, noise * 1.15)
     hi = max(lo + 12, np.percentile(d[roi & (d > lo)], 96))
     a_all = np.clip((d - lo) / (hi - lo), 0, 1)
-    # drop specks: keep pixels attached to something clearly inked
-    strong = dilate(gauss(a_all, 0.9) > 0.16, 1)
-    a_all = a_all * strong
-    a = a_all * roi
-    ink_lum = float(np.percentile(L[roi & (a > 0.9)], 30)) if (a > 0.9).any() else 40.0
-    inkpix = rgb[roi & (a > 0.85)]
-    ink_rgb = [int(v) for v in np.percentile(inkpix, 35, axis=0)] if len(inkpix) else [38, 36, 42]
+    LUM = np.array([0.299, 0.587, 0.114])
+    cleaned = None
+    if cfg.get('wide'):
+        # keep every bit of shading: paint the skin back first, then read the ink as whatever
+        # darkens the photo relative to that skin. Skin + ink then gives back the photo.
+        inkpix = rgb[roi & (a_all > 0.85)]
+        ink_rgb = [int(v) for v in np.percentile(inkpix, 35, axis=0)] if len(inkpix) else [38, 36, 42]
+        mask = dilate(a_all > 0.03, 2)
+        mask = ~dilate(~dilate(mask, 8), 8) & roi      # close small gaps, so the skin under the piece is one even patch
+        cleaned = inpaint(rgb, limb, mask)
+        FL = cleaned @ LUM
+        a_all = np.clip((FL - L - 2.0) / np.maximum(FL - float(np.array(ink_rgb) @ LUM), 40.0), 0, 1) * mask
+        a = a_all * roi
+    else:
+        # drop specks: keep pixels attached to something clearly inked
+        strong = dilate(gauss(a_all, 0.9) > 0.16, 1)
+        a_all = a_all * strong
+        a = a_all * roi
+        inkpix = rgb[roi & (a > 0.85)]
+        ink_rgb = [int(v) for v in np.percentile(inkpix, 35, axis=0)] if len(inkpix) else [38, 36, 42]
 
     ys, xs = np.nonzero(a > 0.02)
     x0, x1, y0, y1 = max(0, xs.min() - 3), min(W, xs.max() + 4), max(0, ys.min() - 3), min(H, ys.max() + 4)
@@ -243,13 +375,21 @@ def process(name, cfg):
 
     line_thr = 0.30 if cfg['mode'] == 'line' else 0.50
     dark = crop >= line_thr
-    skel = thin(dark)
-    sy, sx, breaks = trace(skel, ((cfg['seed'][0] - x0) * up, (cfg['seed'][1] - y0) * up))
+    support = crop > 0.02
+    traced = cfg.get('trace', True)
+    if traced:
+        skel = thin(dark)
+        sy, sx, breaks = trace(skel, ((cfg['seed'][0] - x0) * up, (cfg['seed'][1] - y0) * up))
+    else:
+        skel = np.zeros_like(dark)
+        sy = sx = np.zeros(0, int)
+        breaks = [0]
     n = len(sy)
     T = np.full((h, wd), -1.0)
     T[sy, sx] = np.arange(n) / max(1, n - 1)
-    support = crop > 0.02
-    if cfg['mode'] == 'line':
+    if not traced:
+        split = 1.0
+    elif cfg['mode'] == 'line':
         T = spread(T, support, 60)
         T = spread(T, np.ones_like(support), 30)
         split = 1.0
@@ -264,6 +404,11 @@ def process(name, cfg):
 
     t16 = np.round(T * 65535).astype(np.uint32)
     mp = np.dstack([(t16 >> 8).astype(np.uint8), (t16 & 255).astype(np.uint8), np.round(crop * 255).astype(np.uint8)])
+    if not traced:
+        # no draw order: the red channel holds the part number instead (1..n, times 80)
+        lab = label_parts(crop, cfg['parts'], cfg.get('cuts'), (x0, y0))
+        mp[:, :, 0] = lab * 80
+        mp[:, :, 1] = 0
     Image.fromarray(mp, 'RGB').save(os.path.join(OUT, f'{name}_map.png'), optimize=True)
 
     step = 3 if n < 9000 else 6
@@ -272,37 +417,11 @@ def process(name, cfg):
     seglen = float(np.sum(np.hypot(np.diff(sx.astype(float)), np.diff(sy.astype(float))) * (np.hypot(np.diff(sx.astype(float)), np.diff(sy.astype(float))) < 2.5))) / up
     meta = dict(name=name, mode=cfg['mode'], x=int(x0), y=int(y0), w=int(x1 - x0), h=int(y1 - y0), up=up, split=split,
                 ink=ink_rgb, strokes=len(breaks), length=round(seglen), step=step, pts=pts, brk=brk)
+    if not traced:
+        meta['parts'] = len(cfg['parts'])
 
     if cfg['clean']:
-        mask = dilate((a_all > 0.04), 2)
-        soft = np.clip(gauss(mask.astype(np.float64), 1.0) * 1.6, 0, 1)
-        clean_w = (limb & ~dilate(mask, 2)).astype(np.float64)
-        out = rgb.copy()
-        rng = np.random.default_rng(7)
-        for ch in range(3):
-            C = rgb[:, :, ch]
-            fill = np.zeros((H, W))
-            done = np.zeros((H, W), bool)
-            for s in (5, 9, 16, 30, 55):
-                den = gauss(clean_w, s)
-                f = gauss(C * clean_w, s) / np.maximum(den, 1e-4)
-                take = ~done & (den > 0.22)
-                fill[take] = f[take]
-                done |= take
-            fill[~done] = gauss(C * clean_w, 90)[~done] / np.maximum(gauss(clean_w, 90)[~done], 1e-4)
-            fill = np.where(mask, gauss(fill, 2.0), fill)
-            # put skin grain back, borrowed from clean skin nearby
-            res = C - gauss(C, 1.6)
-            grain = np.zeros((H, W))
-            got = np.zeros((H, W), bool)
-            for dy, dx in ((0, 22), (0, -22), (26, 0), (-26, 0), (40, 40), (-40, 40), (0, 70), (0, -70), (80, 0), (-80, 0), (0, 130), (0, -130), (140, 0), (-140, 0)):
-                srcok = np.roll(clean_w > 0, (dy, dx), (0, 1))
-                r2 = np.roll(res, (dy, dx), (0, 1))
-                take = mask & ~got & srcok
-                grain[take] = r2[take]
-                got |= take
-            grain[mask & ~got] = rng.normal(0, res[clean_w > 0].std(), int((mask & ~got).sum()))
-            out[:, :, ch] = C * (1 - soft) + (fill + grain) * soft
+        out = cleaned if cleaned is not None else inpaint(rgb, limb, dilate((a_all > 0.04), 2))
         Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(os.path.join(OUT, f'{name}_clean.jpg'), quality=84, optimize=True)
 
         # proof sheet: original | clean | clean + ink layer
@@ -312,9 +431,13 @@ def process(name, cfg):
         sheet = np.hstack([rgb, ci, rec]).astype(np.uint8)
         Image.fromarray(sheet).save(os.path.join(OUT, f'_proof_{name}.jpg'), quality=88)
 
-    # time map proof
-    hue = (T * 255).astype(np.uint8)
-    pv = np.dstack([hue, 255 - hue, np.full_like(hue, 160)]).astype(np.float64)
+    # time map proof (for untraced pieces: one colour per part)
+    if traced:
+        hue = (T * 255).astype(np.uint8)
+        pv = np.dstack([hue, 255 - hue, np.full_like(hue, 160)]).astype(np.float64)
+    else:
+        pal = np.array([(200, 200, 200), (210, 60, 40), (30, 110, 200), (20, 150, 90), (160, 60, 170)], np.float64)
+        pv = pal[np.minimum(lab, 4)]
     pv = 255 - (255 - pv) * crop[:, :, None]
     pv[skel] = (0, 0, 0)
     Image.fromarray(pv.astype(np.uint8)).save(os.path.join(OUT, f'_time_{name}.png'))

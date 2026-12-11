@@ -31,9 +31,8 @@
       root.classList.remove('is-done');
       L = makeLayer(P, P.m.ink, STENCIL); L.reset(true);
       hx.clearRect(0, 0, 160, 160);
-      const m = P.m;
-      const vh = Math.min(640, Math.max(m.h * 1.7, m.w * 1.7 * H / W)), vw = vh * W / H;
-      view = { x: clamp(m.x + m.w / 2 - vw / 2, 0, 640 - vw), y: clamp(m.y + m.h / 2 - vh / 2, 0, 640 - vh), w: vw, h: vh };
+      const q = viewOf(P.m, W, H);
+      view = { x: q[0], y: q[1], w: q[2], h: q[3] };
       $$('button', box).forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
       pedalTxt.textContent = 'החזיקו כדי לקעקע';
       if (RM && !touched) { L.to(1); p = 1; finish(); }
@@ -55,23 +54,6 @@
     }
   }
 
-  function needle(x, y, t) {
-    const on = t > 0;
-    ctx.save();
-    ctx.translate(x, y); ctx.rotate(0.6);
-    ctx.translate(0, on ? Math.sin(t * 0.9) * 1.3 : -16);
-    ctx.globalAlpha = on ? 1 : 0.8;
-    ctx.strokeStyle = '#1b1a1f'; ctx.lineCap = 'round'; ctx.lineWidth = 1.7;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -22); ctx.stroke();
-    ctx.fillStyle = 'rgba(24,22,28,.5)';
-    ctx.beginPath(); ctx.moveTo(-3.5, -15); ctx.lineTo(3.5, -15); ctx.lineTo(10, -74); ctx.lineTo(-10, -74); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#16141a';
-    rr(ctx, -20, -250, 40, 178, 13); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 2;
-    for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-20, -88 - i * 17); ctx.lineTo(20, -100 - i * 17); ctx.stroke(); }
-    ctx.restore();
-  }
-
   function draw(t) {
     if (!P) return;
     const v = view, s = W / v.w, m = P.m;
@@ -90,7 +72,7 @@
     ctx.drawImage(heat, v.x / 4, v.y / 4, v.w / 4, v.h / 4, 0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(L.c, (m.x - v.x) * s, (m.y - v.y) * s, m.w * s, m.h * s);
-    if (p < 1) needle((nx - v.x) * s, (ny - v.y) * s, t);
+    if (p < 1) drawMachine(ctx, (nx - v.x) * s, (ny - v.y) * s, t);
   }
 
   function hud(force) {

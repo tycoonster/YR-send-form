@@ -1,0 +1,102 @@
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<p class="strip">מוקאפ להמחשה של עמוד הבית. הטקסטים בטיוטה, והכפתורים לא שולחים לשום מקום.</p>
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="NOYZ, לראש העמוד"><span class="stamp"></span></a>
+  <nav aria-label="ראשי"><a href="#body-map">מפת הגוף</a><a href="#works">עבודות</a><a href="#noy">נוי</a><a href="#know">חשוב לדעת</a><a href="#contact">יצירת קשר</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg>תפריט</button>
+  <a class="wa" href="#contact">וואטסאפ</a>
+</header>
+<div class="menu" id="menu" hidden>
+  <button class="x" type="button" id="menuClose">סגירה</button>
+  <nav aria-label="תפריט"><a href="#body-map">מפת הגוף</a><a href="#works">עבודות</a><a href="#noy">נוי</a><a href="#know">חשוב לדעת</a><a href="#contact">יצירת קשר</a></nav>
+</div>
+
+<main id="top">
+<section class="hero f-lilac" data-field="lilac" aria-labelledby="h-hero">
+  <div class="slot" id="slotHero" role="img" aria-label="אלפי נקודות סגולות שמתכנסות לחותמת של NOYZ ולעבודות של נוי"></div>
+  <div class="meta">
+    <p class="cap" id="heroCap"><b>החותמת של NOYZ</b><span>24,000 נקודות דיו</span></p>
+    <div class="pager" id="pager" role="group" aria-label="מה הנקודות מציירות"></div>
+  </div>
+  <div class="copy">
+    <h1 class="h" id="h-hero">כל קעקוע מתחיל <b>בנקודה.</b></h1>
+    <p class="lead">הסטודיו של נוי זגורי באילת. ריאליזם, צבעי מים ופיין ליין, בסקיצות מקוריות ובעיצוב אישי.</p>
+    <div class="acts"><a class="btn" href="#contact">כתבו לנוי בוואטסאפ</a><a class="btn ghost" href="#works">לעבודות</a></div>
+  </div>
+</section>
+
+<section class="say f-lilac" data-field="lilac" data-melt=".3" aria-label="נוי, במילים שלה">
+  <figure>
+    <blockquote><p>אני בעד חופש ביטוי מוחלט ביצירה שלכם, <b>היא על גופכם לכל החיים.</b></p></blockquote>
+    <figcaption>נוי זגורי</figcaption>
+  </figure>
+</section>
+
+<section class="bm f-skin" data-field="skin" id="body-map" aria-labelledby="h-bm">
+  <div class="head">
+    <h2 class="h" id="h-bm">איפה זה <b>יושב?</b></h2>
+    <p class="lead">סובבו את הגוף ובחרו אזור: כמה זה כואב, איך זה מחלים, ומה נוי כבר עשתה שם.</p>
+  </div>
+  <div class="slot" id="slotBody" role="img" aria-label="דמות אדם מנוקדת שמסתובבת. האזור שנבחר מודגש בדיו"></div>
+  <p class="hint">גררו לצדדים כדי לסובב. געו באזור כדי לבחור.</p>
+  <div class="panel">
+    <div class="chips" id="zones" role="group" aria-label="אזורים בגוף"></div>
+    <div class="zcard" id="zcard" aria-live="polite"></div>
+    <p class="fine">הדירוגים וההערות כאן להמחשה. בנוסח הסופי הם יהיו של נוי.</p>
+  </div>
+</section>
+
+<section class="works f-night" data-field="night" id="works" aria-labelledby="h-works">
+  <div class="top">
+    <h2 class="h inl" id="h-works">על <b>העור.</b></h2>
+    <p class="lead">כך זה נראה כשנוי מסיימת.</p>
+  </div>
+  <ul class="gal" id="gal"></ul>
+  <p class="more"><a class="lnk" href="#works">לכל העבודות</a></p>
+</section>
+
+<section class="noy f-lilac" data-field="lilac" data-melt=".66" id="noy" aria-labelledby="h-noy">
+  <div class="txt">
+    <h2 class="h inl" id="h-noy">נוי <b>זגורי.</b></h2>
+    <p class="big">כל קעקוע הוא עולם ויצירה בפני עצמו.</p>
+    <p>נולדתי באילת, בגיל 8 התחלתי ללמוד בסטודיו לציור. עם הזמן הציור הפך להיות משהו קבוע וחלק בלתי נפרד מחיי.</p>
+    <p>בגיל 20 השתחררתי מהצבא וישר הלכתי על זה! הבאתי לאילת את רוח האומנות, אצלי זה במקום הראשון.</p>
+    <p><a class="lnk" href="#noy">עוד על נוי</a></p>
+  </div>
+  <div class="ph"><img id="noyImg" alt="נוי זגורי מקעקעת בסטודיו" width="432" height="540"></div>
+</section>
+
+<section class="know f-skin" data-field="skin" id="know" aria-labelledby="h-know">
+  <h2 class="h" id="h-know">לפני שכותבים <b>לנוי.</b></h2>
+  <p class="lead">ארבעה דברים שנוי מבקשת לדעת לפני קעקוע.</p>
+  <ol class="qs">
+    <li><span class="n" aria-hidden="true">1</span><h3>רעיון</h3><p>רעיון מרכזי שלפיו נבנה את הקעקוע.</p></li>
+    <li><span class="n" aria-hidden="true">2</span><h3>סגנון</h3><p>מה הסגנון שלכם? ריאליזם, פיין ליין, אנימה.</p></li>
+    <li><span class="n" aria-hidden="true">3</span><h3>מקום וגודל</h3><p>איזה אזור בגוף ואיזה גודל תרצו את הקעקוע? <a class="lnk" href="#body-map">למפת הגוף</a><span class="pick" id="knowPick" hidden>בחרתם: <b></b></span></p></li>
+    <li><span class="n" aria-hidden="true">4</span><h3>בריאות</h3><p>שאין בעיה רפואית שיכולה להגביל אתכם בביצוע הקעקוע.</p></li>
+  </ol>
+</section>
+
+<section class="close f-night" data-field="night" id="contact" aria-labelledby="h-close">
+  <div class="slot" id="slotSeal" aria-hidden="true"></div>
+  <div class="copy">
+    <h2 class="h inl" id="h-close">מחכה <b>לכם!</b></h2>
+    <p class="lead">שולחים לנוי רעיון בוואטסאפ, ומתחילים משם.</p>
+    <p class="msg" id="msg">היי נוי, יש לי רעיון לקעקוע.</p>
+    <div class="acts"><button class="btn" type="button" id="waBtn">לפתוח וואטסאפ</button></div>
+    <p class="fine" id="waNote" role="status" hidden>במוקאפ הכפתור לא שולח. באתר האמיתי הוא יפתח וואטסאפ עם ההודעה הזאת.</p>
+    <dl class="where">
+      <div><dt>איפה</dt><dd>קניון העיר, אילת</dd></div>
+      <div><dt>מתי</dt><dd>שעות הפתיחה ייכנסו כאן</dd></div>
+      <div><dt>אינסטגרם</dt><dd dir="ltr">noyz_tattoos</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot f-night" data-field="night">
+  <span class="stamp" role="img" aria-label="הלוגו של NOYZ"></span>
+  <nav aria-label="תחתון"><a href="#body-map">מפת הגוף</a><a href="#works">עבודות</a><a href="#noy">נוי</a><a href="#know">חשוב לדעת</a><a href="#contact">יצירת קשר</a><a href="#top">הצהרת נגישות</a></nav>
+  <p class="fine">מוקאפ להמחשה של Aura Creative, <span dir="ltr">12.12.2026</span>. אמיתי: שש העבודות, הלוגו, הצילום של נוי והמשפטים שלה, שנלקחו מהאתר הקיים בעריכה קלה. שלנו: הכותרות, שמות העבודות והסיווג שלהן. מומצא: דירוגי הכאב וההערות במפת הגוף. הכתובת והשעות מחכות לאישור של נוי.</p>
+</footer>
